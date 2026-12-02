@@ -179,9 +179,9 @@ export function Navbar() {
                 href={ctaHref}
                 target={hasWhatsApp ? "_blank" : undefined}
                 rel={hasWhatsApp ? "noopener noreferrer" : undefined}
-                className="group hidden h-10 items-center justify-center gap-2 rounded-full bg-[#B6F500] px-5 text-sm font-semibold text-[#080B0D] transition-all duration-200 hover:bg-[#a6e000] lg:inline-flex"
+                className="group hidden h-10 items-center justify-center gap-2 rounded-xl bg-[#B6F500] px-5 text-sm font-semibold text-[#080B0D] transition-all duration-200 hover:bg-[#a6e000] lg:inline-flex"
               >
-                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                {/* <WhatsAppIcon className="h-4 w-4 shrink-0" /> */}
                 <span>Get in Touch</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>

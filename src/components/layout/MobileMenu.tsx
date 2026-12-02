@@ -260,10 +260,10 @@ export function MobileMenu({
                 target={hasWhatsApp ? "_blank" : undefined}
                 rel={hasWhatsApp ? "noopener noreferrer" : undefined}
                 onClick={onClose}
-                className="flex h-11 w-full items-center justify-between rounded-[15px] bg-[#B6F500] px-4 text-sm font-semibold text-[#080C0F] transition-colors hover:bg-[#a6e000]"
+                className="flex h-11 w-full items-center justify-between rounded-xl bg-[#B6F500] px-4 text-sm font-semibold text-[#080C0F] transition-colors hover:bg-[#a6e000]"
               >
                 <span className="flex items-center gap-2">
-                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                  {/* <WhatsAppIcon className="h-4 w-4 shrink-0" /> */}
                   <span>Get in Touch</span>
                 </span>
                 <ArrowUpRight className="h-4 w-4 shrink-0" />
