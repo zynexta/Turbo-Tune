@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --color-lime: #b6f500;
+  --color-black: #080b0d;
+  --color-carbon: #101417;
+  --color-white: #ffffff;
+  --color-light-grey: #f5f6f7;
+  --color-text-dark-secondary: #555555;
+  --color-text-light-secondary: #b8b8b8;
+  --color-border-light: #e5e7eb;
+}
+
+@theme inline {
+  --color-lime-accent: var(--color-lime);
+  --color-brand-black: var(--color-black);
+  --color-brand-carbon: var(--color-carbon);
+  --color-surface-grey: var(--color-light-grey);
+  --color-muted-dark: var(--color-text-dark-secondary);
+  --color-muted-light: var(--color-text-light-secondary);
+  --color-subtle-border: var(--color-border-light);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background-color: #b6f500;
+  color: #080b0d;
+}
+
+:focus-visible {
+  outline: 2px solid #b6f500;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

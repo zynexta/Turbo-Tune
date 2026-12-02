@@ -1,0 +1,211 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Menu } from "lucide-react";
+import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
+import { companyInfo } from "@/data/company";
+import { navigationLinks } from "@/data/navigation";
+import { getWhatsAppHref } from "@/lib/contact";
+import { cn } from "@/lib/utils";
+import { MobileMenu } from "./MobileMenu";
+
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      <path d="M9.5 9.5c.3 1.5 1.8 3.3 3.6 4 .4.15.8.05 1.05-.25l.55-.65c.2-.25.55-.3.8-.15l1.3.75c.3.18.4.55.25.85-.35.75-1.15 1.25-2 1.2-2.8-.15-5.6-2.95-5.75-5.75-.05-.85.45-1.65 1.2-2 .3-.15.67-.05.85.25l.75 1.3c.15.25.1.6-.15.8l-.65.55c-.3.25-.4.65-.25 1.05" />
+    </svg>
+  );
+}
+
+export function Navbar() {
+  const shouldReduceMotion = useReducedMotion();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  const whatsappHref = getWhatsAppHref(
+    companyInfo.contact.whatsapp,
+    "Hello TurboTune, I would like to enquire about your automotive services and spare parts."
+  );
+  const ctaHref = whatsappHref ?? "#contact";
+  const hasWhatsApp = Boolean(whatsappHref);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = navigationLinks.map((link) => link.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      {
+        rootMargin: "-40% 0px -50% 0px",
+        threshold: 0,
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const primaryLinks = navigationLinks.filter((l) => l.id !== "contact");
+  const contactLink = navigationLinks.find((l) => l.id === "contact");
+
+  return (
+    <>
+      <motion.header
+        initial={shouldReduceMotion ? false : { opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 w-full transition-all duration-300",
+          scrolled
+            ? "border-b border-white/15 bg-[#080C0F]/55 backdrop-blur-md shadow-[0_4px_24px_rgba(8,11,13,0.18)]"
+            : "border-b border-transparent bg-gradient-to-b from-[#080C0F]/60 to-transparent"
+        )}
+      >
+        <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
+          <nav
+            aria-label="Primary Navigation"
+            className="flex h-16 items-center justify-between lg:h-[72px]"
+          >
+            {/* Left: Motorsport Stripes + Original TurboTune Logo */}
+            <a
+              href="#home"
+              aria-label="TurboTune Home"
+              className="group inline-flex shrink-0 items-center gap-2.5 transition-opacity duration-200 hover:opacity-90 sm:gap-3"
+            >
+              {/* <MotorsportStripes size="sm" /> */}
+              <Image
+                src={companyInfo.logos.wordmark}
+                alt={companyInfo.brandName}
+                width={172}
+                height={39}
+                priority
+                className="h-6 w-auto max-w-[160px] object-contain md:h-7 md:max-w-none"
+              />
+            </a>
+
+            {/* Center: Desktop Navigation Links */}
+            <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
+              {primaryLinks.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      className={cn(
+                        "relative inline-flex items-center py-1.5 text-[14px] font-medium tracking-tight transition-colors duration-200",
+                        isActive
+                          ? "text-[#B6F500]"
+                          : "text-white/90 hover:text-white"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "absolute inset-x-0 bottom-0 h-[1.5px] origin-left rounded-full bg-[#B6F500] transition-transform duration-200",
+                          isActive ? "scale-x-100" : "scale-x-0"
+                        )}
+                      />
+                    </a>
+                  </li>
+                );
+              })}
+
+              {contactLink && (
+                <>
+                  <li aria-hidden="true" className="h-3.5 w-px bg-white/15" />
+                  <li>
+                    <a
+                      href={contactLink.href}
+                      className={cn(
+                        "relative inline-flex items-center py-1.5 text-[14px] font-medium tracking-tight transition-colors duration-200",
+                        activeSection === contactLink.id
+                          ? "text-[#B6F500]"
+                          : "text-white/90 hover:text-white"
+                      )}
+                    >
+                      <span>{contactLink.label}</span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "absolute inset-x-0 bottom-0 h-[1.5px] origin-left rounded-full bg-[#B6F500] transition-transform duration-200",
+                          activeSection === contactLink.id
+                            ? "scale-x-100"
+                            : "scale-x-0"
+                        )}
+                      />
+                    </a>
+                  </li>
+                </>
+              )}
+            </ul>
+
+            {/* Right: Lime Green Get in Touch CTA (Desktop) + Hamburger (Mobile) */}
+            <div className="flex items-center gap-2">
+              <a
+                href={ctaHref}
+                target={hasWhatsApp ? "_blank" : undefined}
+                rel={hasWhatsApp ? "noopener noreferrer" : undefined}
+                className="group hidden h-10 items-center justify-center gap-2 rounded-full bg-[#B6F500] px-5 text-sm font-semibold text-[#080B0D] transition-all duration-200 hover:bg-[#a6e000] lg:inline-flex"
+              >
+                <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                <span>Get in Touch</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open navigation menu"
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation-drawer"
+                className="flex h-10 w-10 items-center justify-end text-white transition-colors hover:text-[#B6F500] lg:hidden"
+              >
+                <Menu className="h-6 w-6" />
+              </button>
+            </div>
+          </nav>
+        </div>
+      </motion.header>
+
+      <MobileMenu
+        isOpen={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        activeSection={activeSection}
+      />
+    </>
+  );
+}
