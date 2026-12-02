@@ -41,15 +41,15 @@ export function Hero() {
             initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="mb-3 flex items-center gap-2.5"
+            className="mb-2 flex items-center gap-2"
           >
             <MotorsportStripes size="sm" />
-            <span className="text-[11px] font-semibold tracking-[1.5px] text-white uppercase">
+            <span className="text-[10.5px] font-semibold tracking-[1.2px] text-white uppercase">
               {heroContent.eyebrow}
             </span>
           </motion.div>
 
-          <h1 className="font-extrabold italic tracking-[-0.03em] text-white leading-[1.08] text-[clamp(32px,8.5vw,40px)]">
+          <h1 className="font-extrabold italic tracking-[-0.025em] text-white leading-[1.06] text-[clamp(28px,7.8vw,36px)]">
             <motion.span
               initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -85,12 +85,12 @@ export function Hero() {
               delay: shouldReduceMotion ? 0 : 0.24,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-3.5 mb-6 text-[15px] leading-snug text-[#D1D5DB] sm:text-base"
+            className="mt-3.5 mb-6 text-[14px] leading-snug text-[#D1D5DB]"
           >
             {heroContent.tagline}
           </motion.p>
 
-          {/* Stacked Full-Width CTA Buttons */}
+          {/* Compact Aligned CTA Buttons */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -99,19 +99,19 @@ export function Hero() {
               delay: shouldReduceMotion ? 0 : 0.3,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="flex flex-col gap-3"
+            className="flex flex-wrap items-center gap-2.5"
           >
             <a
               href={heroContent.primaryCta.href}
-              className="group flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#B6F500] text-sm font-semibold text-[#080C0F] transition-transform duration-200 active:scale-[0.98]"
+              className="group inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#B6F500] px-5 text-[13px] font-semibold text-[#080C0F] transition-transform duration-200 active:scale-[0.98]"
             >
               <span>{heroContent.primaryCta.label}</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
 
             <a
               href={heroContent.secondaryCta.href}
-              className="flex h-12 w-full items-center justify-center rounded-full border border-white/35 bg-transparent text-sm font-medium text-white transition-colors duration-200 hover:bg-white/10 active:scale-[0.98]"
+              className="inline-flex h-10 items-center justify-center rounded-xl border border-white/35 bg-transparent px-5 text-[13px] font-medium text-white transition-colors duration-200 hover:bg-white/10 active:scale-[0.98]"
             >
               <span>{heroContent.secondaryCta.label}</span>
             </a>
@@ -216,7 +216,7 @@ export function Hero() {
             >
               <a
                 href={heroContent.primaryCta.href}
-                className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#B6F500] px-6 text-[14px] font-semibold text-[#080C0F] transition-all duration-300 hover:bg-[#a6e000] lg:h-[46px] lg:px-7"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#B6F500] px-6 text-[14px] font-semibold text-[#080C0F] transition-all duration-300 hover:bg-[#a6e000] lg:h-[46px] lg:px-7"
               >
                 <span>{heroContent.primaryCta.label}</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -224,7 +224,7 @@ export function Hero() {
 
               <a
                 href={heroContent.secondaryCta.href}
-                className="inline-flex h-11 items-center justify-center rounded-full border border-white/35 bg-transparent px-6 text-[14px] font-medium text-white transition-all duration-300 hover:border-white hover:bg-white/10 lg:h-[46px] lg:px-7"
+                className="inline-flex h-11 items-center justify-center rounded-xl border border-white/35 bg-transparent px-6 text-[14px] font-medium text-white transition-all duration-300 hover:border-white hover:bg-white/10 lg:h-[46px] lg:px-7"
               >
                 <span>{heroContent.secondaryCta.label}</span>
               </a>

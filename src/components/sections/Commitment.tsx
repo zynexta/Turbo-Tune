@@ -25,7 +25,7 @@ export function Commitment() {
         className="pointer-events-none absolute inset-y-0 right-0 hidden w-72 opacity-15 lg:block"
       >
         <Image
-          src="/images/spare-parts/brake-systems.jpg"
+          src="/images/spare-parts/brake-systems.webp"
           alt=""
           fill
           sizes="288px"

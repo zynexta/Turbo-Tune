@@ -11,8 +11,8 @@ export const companyInfo: CompanyInfo = {
   siteUrl: null, // Set to verified production domain e.g. "https://turbotune.com"
   sparePartsDestination: "/#spare-parts",
   logos: {
-    wordmark: "/logos/turbotune-wordmark-clean.png",
-    emblem: "/logos/turbotune-emblem.png",
+    wordmark: "/logos/turbotune-wordmark-clean.webp",
+    emblem: "/logos/turbotune-emblem.webp",
   },
   contact: {
     phone: null, // e.g. "+971 4 000 0000"
@@ -41,7 +41,7 @@ export const heroContent = {
     href: "#contact",
   },
   images: {
-    desktop: "/images/hero/enhanced.png",
+    desktop: "/images/hero/enhanced.webp",
     desktopAlt:
       "TurboTune automotive technician in black and lime green uniform servicing a vehicle engine in a modern workshop",
     mobile: "/images/hero/enhanced-mobile.webp",

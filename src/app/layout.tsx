@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     siteName: companyInfo.legalName,
     images: [
       {
-        url: "/images/hero/enhanced.png",
-        width: 1920,
-        height: 960,
+        url: "/images/hero/enhanced.webp",
+        width: 3548,
+        height: 1774,
         alt: companyInfo.legalName,
       },
     ],
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/images/hero/enhanced.png"],
+    images: ["/images/hero/enhanced.webp"],
   },
 };
 

@@ -283,10 +283,10 @@ export function ServiceShowcase({
             <div className="mt-5 lg:mt-6">
               <Link
                 href={href}
-                className="group inline-flex h-10 w-full items-center justify-center gap-2.5 rounded-full border border-[#D4D4D8] bg-white px-5 text-[13.5px] font-semibold text-[#080C0F] transition-all duration-300 hover:border-[#080C0F] hover:bg-[#080C0F] hover:text-white sm:w-auto"
+                className="group inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#D4D4D8] bg-white px-5 text-[13px] font-semibold text-[#080C0F] transition-all duration-300 hover:border-[#080C0F] hover:bg-[#080C0F] hover:text-white sm:text-[13.5px]"
               >
                 <span>{ctaText}</span>
-                <ArrowRight className="h-4 w-4 text-[#080C0F] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#B6F500]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#080C0F] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#B6F500]" />
               </Link>
             </div>
           </Reveal>

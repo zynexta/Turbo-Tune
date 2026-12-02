@@ -1,17 +1,62 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, MessageCircle, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  ChevronRight,
+  Home,
+  Mail,
+  Package,
+  Users,
+  Wrench,
+  X,
+} from "lucide-react";
 import { companyInfo } from "@/data/company";
 import { navigationLinks } from "@/data/navigation";
 import { getWhatsAppHref } from "@/lib/contact";
+import { cn } from "@/lib/utils";
 
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   activeSection: string;
+}
+
+const serviceSubLinks = [
+  { label: "Mechanical Works", href: "/services/mechanical-works" },
+  { label: "Electrical Works", href: "/services/electrical-works" },
+  { label: "AC Works", href: "/services/ac-works" },
+  { label: "Oil Change", href: "/services/oil-change" },
+] as const;
+
+const navIconMap: Record<string, typeof Home> = {
+  home: Home,
+  about: Users,
+  services: Wrench,
+  "spare-parts": Package,
+  contact: Mail,
+};
+
+function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.9}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      <path d="M9.5 9.5c.3 1.5 1.8 3.3 3.6 4 .4.15.8.05 1.05-.25l.55-.65c.2-.25.55-.3.8-.15l1.3.75c.3.18.4.55.25.85-.35.75-1.15 1.25-2 1.2-2.8-.15-5.6-2.95-5.75-5.75-.05-.85.45-1.65 1.2-2 .3-.15.67-.05.85.25l.75 1.3c.15.25.1.6-.15.8l-.65.55c-.3.25-.4.65-.25 1.05" />
+    </svg>
+  );
 }
 
 export function MobileMenu({
@@ -20,11 +65,13 @@ export function MobileMenu({
   activeSection,
 }: MobileMenuProps) {
   const shouldReduceMotion = useReducedMotion();
+  const [servicesOpen, setServicesOpen] = useState(false);
+
   const whatsappHref = getWhatsAppHref(
     companyInfo.contact.whatsapp,
     "Hello TurboTune, I would like to enquire about your automotive services and spare parts."
   );
-  const ctaHref = whatsappHref ?? "#contact";
+  const ctaHref = whatsappHref ?? "/#contact";
   const hasWhatsApp = Boolean(whatsappHref);
 
   useEffect(() => {
@@ -50,94 +97,179 @@ export function MobileMenu({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          id="mobile-navigation-drawer"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          className="fixed inset-0 z-50 flex flex-col bg-[#080B0D]/98 text-white backdrop-blur-md lg:hidden"
+          transition={{ duration: 0.22, ease: "easeOut" }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 bg-[#080C0F]/45 backdrop-blur-[5px] lg:hidden"
         >
-          {/* Top Bar */}
-          <div className="flex items-center justify-between px-4 pt-4 pb-4">
-            <a
-              href="#home"
-              onClick={onClose}
-              className="inline-flex items-center gap-2.5"
-              aria-label="TurboTune Home"
-            >
-              <Image
-                src={companyInfo.logos.wordmark}
-                alt={companyInfo.brandName}
-                width={156}
-                height={36}
-                className="h-7 w-auto object-contain"
-              />
-            </a>
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close navigation menu"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-[#101417] text-white transition-colors hover:border-[#B6F500] hover:text-[#B6F500]"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-
-          {/* Navigation Links */}
-          <nav
-            aria-label="Mobile Primary"
-            className="flex flex-1 flex-col justify-center px-6 py-4"
+          {/* Floating White Menu Panel */}
+          <motion.div
+            id="mobile-navigation-drawer"
+            initial={
+              shouldReduceMotion ? false : { opacity: 0, x: 20, scale: 0.98 }
+            }
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={
+              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 16 }
+            }
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="fixed top-[74px] right-3 z-50 flex max-h-[calc(100dvh-90px)] w-[82vw] max-w-[340px] flex-col overflow-y-auto rounded-[28px] border border-[#E5E7EB] bg-white p-4 text-[#080C0F] shadow-[0_20px_50px_rgba(8,12,15,0.22)] sm:right-4 sm:p-5"
           >
-            <ul className="space-y-1">
-              {navigationLinks.map((item, idx) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <motion.li
-                    key={item.id}
-                    initial={
-                      shouldReduceMotion ? false : { opacity: 0, x: -12 }
-                    }
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      duration: 0.3,
-                      delay: shouldReduceMotion ? 0 : idx * 0.04,
-                    }}
-                  >
-                    <a
-                      href={item.href}
-                      onClick={onClose}
-                      className={`group flex items-center justify-between border-b border-white/10 py-3.5 text-2xl font-semibold tracking-tight transition-colors ${
-                        isActive
-                          ? "text-[#B6F500]"
-                          : "text-white hover:text-[#B6F500]"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <ArrowUpRight className="h-5 w-5 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                    </a>
-                  </motion.li>
-                );
-              })}
-            </ul>
-          </nav>
+            {/* Menu Header */}
+            <div className="flex items-center justify-between pb-3">
+              <Link
+                href="/#home"
+                onClick={onClose}
+                aria-label="TurboTune Home"
+                className="inline-flex items-center"
+              >
+                <Image
+                  src="/logos/turbotune-wordmark-dark.webp"
+                  alt={companyInfo.brandName}
+                  width={152}
+                  height={35}
+                  className="h-6 w-auto object-contain"
+                />
+              </Link>
 
-          {/* Bottom Compact Get in Touch Action */}
-          <div className="border-t border-white/10 px-6 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            <a
-              href={ctaHref}
-              target={hasWhatsApp ? "_blank" : undefined}
-              rel={hasWhatsApp ? "noopener noreferrer" : undefined}
-              onClick={onClose}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#B6F500] px-6 text-sm font-semibold text-[#080B0D] transition-colors hover:bg-[#a6e000]"
-            >
-              {hasWhatsApp && <MessageCircle className="h-4 w-4" />}
-              <span>Get in Touch</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close navigation menu"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F6F7] text-[#080C0F] transition-colors hover:bg-[#E5E7EB]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Navigation Links */}
+            <nav aria-label="Mobile Primary" className="my-1">
+              <ul className="space-y-1">
+                {navigationLinks.map((item) => {
+                  const Icon = navIconMap[item.id] ?? Home;
+                  const isActive = activeSection === item.id;
+                  const isServices = item.id === "services";
+
+                  if (isServices) {
+                    return (
+                      <li key={item.id}>
+                        <button
+                          type="button"
+                          onClick={() => setServicesOpen((prev) => !prev)}
+                          aria-expanded={servicesOpen}
+                          className={cn(
+                            "flex w-full items-center justify-between rounded-2xl px-3.5 py-3 text-left text-[14.5px] transition-colors",
+                            isActive || servicesOpen
+                              ? "bg-[#B6F500]/18 font-semibold text-[#080C0F]"
+                              : "font-medium text-[#080C0F] hover:bg-[#F5F6F7]"
+                          )}
+                        >
+                          <span className="flex items-center gap-3">
+                            <Icon
+                              className={cn(
+                                "h-4 w-4 shrink-0",
+                                isActive || servicesOpen
+                                  ? "text-[#080C0F]"
+                                  : "text-[#555555]"
+                              )}
+                            />
+                            <span>{item.label}</span>
+                          </span>
+                          <ChevronDown
+                            className={cn(
+                              "h-4 w-4 text-[#555555] transition-transform duration-200",
+                              servicesOpen && "rotate-180 text-[#080C0F]"
+                            )}
+                          />
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {servicesOpen && (
+                            <motion.ul
+                              initial={
+                                shouldReduceMotion
+                                  ? false
+                                  : { opacity: 0, height: 0 }
+                              }
+                              animate={{ opacity: 1, height: "auto" }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.22, ease: "easeOut" }}
+                              className="mt-1 space-y-0.5 overflow-hidden rounded-2xl bg-[#F5F6F7] p-1.5"
+                            >
+                              {serviceSubLinks.map((sub) => (
+                                <li key={sub.href}>
+                                  <Link
+                                    href={sub.href}
+                                    onClick={onClose}
+                                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-[#333333] transition-colors hover:bg-white hover:text-[#080C0F]"
+                                  >
+                                    <span
+                                      aria-hidden="true"
+                                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B6F500]"
+                                    />
+                                    <span>{sub.label}</span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </motion.ul>
+                          )}
+                        </AnimatePresence>
+                      </li>
+                    );
+                  }
+
+                  return (
+                    <li key={item.id}>
+                      <a
+                        href={item.href}
+                        onClick={onClose}
+                        className={cn(
+                          "flex items-center justify-between rounded-2xl px-3.5 py-3 text-[14.5px] transition-colors",
+                          isActive
+                            ? "bg-[#B6F500]/18 font-semibold text-[#080C0F]"
+                            : "font-medium text-[#080C0F] hover:bg-[#F5F6F7]"
+                        )}
+                      >
+                        <span className="flex items-center gap-3">
+                          <Icon
+                            className={cn(
+                              "h-4 w-4 shrink-0",
+                              isActive ? "text-[#080C0F]" : "text-[#555555]"
+                            )}
+                          />
+                          <span>{item.label}</span>
+                        </span>
+                        <ChevronRight className="h-4 w-4 text-[#555555]" />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            {/* Bottom Full-Width Lime Green CTA */}
+            <div className="mt-3 pt-2">
+              <a
+                href={ctaHref}
+                target={hasWhatsApp ? "_blank" : undefined}
+                rel={hasWhatsApp ? "noopener noreferrer" : undefined}
+                onClick={onClose}
+                className="flex h-11 w-full items-center justify-between rounded-[15px] bg-[#B6F500] px-4 text-sm font-semibold text-[#080C0F] transition-colors hover:bg-[#a6e000]"
+              >
+                <span className="flex items-center gap-2">
+                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
+                  <span>Get in Touch</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
+              </a>
+            </div>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

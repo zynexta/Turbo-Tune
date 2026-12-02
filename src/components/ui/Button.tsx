@@ -19,9 +19,9 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-10 px-5 text-sm",
-  md: "h-11 sm:h-12 px-6 text-sm",
-  lg: "h-12 sm:h-[52px] px-7 text-[15px]",
+  sm: "h-9 px-4 text-[13px]",
+  md: "h-10 sm:h-11 px-5 text-[13px] sm:text-sm",
+  lg: "h-10 sm:h-12 px-5 sm:px-7 text-[13px] sm:text-[15px]",
 };
 
 interface SharedProps {
