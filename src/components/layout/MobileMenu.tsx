@@ -134,6 +134,7 @@ export function MobileMenu({
                   alt={companyInfo.brandName}
                   width={152}
                   height={35}
+                  quality={100}
                   className="h-6 w-auto object-contain"
                 />
               </Link>

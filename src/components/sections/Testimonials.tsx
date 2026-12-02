@@ -2,16 +2,19 @@
 
 import { useState, type TouchEvent } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
 import { Reveal } from "@/components/ui/Reveal";
 import { testimonials, testimonialsSectionContent } from "@/data/testimonials";
+import type { TestimonialItem } from "@/types";
 
 function LimeQuoteIcon() {
   return (
     <svg
-      width="26"
-      height="20"
+      width="24"
+      height="18"
       viewBox="0 0 26 20"
       fill="none"
       aria-hidden="true"
@@ -25,15 +28,53 @@ function LimeQuoteIcon() {
   );
 }
 
+function CornerAccent({ position }: { position: "top-left" | "bottom-right" }) {
+  const isTopLeft = position === "top-left";
+  const gradId = isTopLeft ? "testimonial-wave-tl" : "testimonial-wave-br";
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 260 180"
+      fill="none"
+      className={
+        isTopLeft
+          ? "pointer-events-none absolute -top-4 -left-4 z-0 h-24 w-36 sm:-top-5 sm:-left-5 sm:h-36 sm:w-56 lg:h-44 lg:w-68"
+          : "pointer-events-none absolute -right-4 -bottom-4 z-0 h-24 w-36 rotate-180 sm:-right-5 sm:-bottom-5 sm:h-36 sm:w-56 lg:h-44 lg:w-68"
+      }
+    >
+      <defs>
+        <linearGradient
+          id={gradId}
+          x1="220"
+          y1="0"
+          x2="10"
+          y2="165"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#B6F500" stopOpacity="0.95" />
+          <stop offset="45%" stopColor="#B6F500" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#B6F500" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M235 -10C205 28 165 44 128 52C86 61 52 84 18 168L-12 148C22 64 62 34 114 23C154 15 186 2 210 -22L235 -10Z"
+        fill={`url(#${gradId})`}
+      />
+    </svg>
+  );
+}
+
 function CustomerAvatar({ name, avatar }: { name: string; avatar?: string }) {
   if (avatar) {
     return (
       <Image
         src={avatar}
         alt={name}
-        width={42}
-        height={42}
-        className="h-[42px] w-[42px] shrink-0 rounded-full object-cover"
+        width={40}
+        height={40}
+        quality={100}
+        className="h-10 w-10 shrink-0 rounded-full object-cover"
       />
     );
   }
@@ -48,24 +89,137 @@ function CustomerAvatar({ name, avatar }: { name: string; avatar?: string }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#080C0F] text-xs font-bold text-[#B6F500]"
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#080C0F] text-xs font-bold tracking-wide text-[#B6F500]"
     >
       {initials}
     </span>
   );
 }
 
+function StarRating({ rating }: { rating: number }) {
+  const clamped = Math.max(0, Math.min(5, Math.round(rating)));
+  if (clamped === 0) return null;
+
+  return (
+    <div
+      aria-label={`${clamped} out of 5 stars`}
+      className="ml-auto flex shrink-0 items-center gap-0.5 text-[#B6F500]"
+    >
+      {Array.from({ length: clamped }, (_, i) => (
+        <Star
+          key={i}
+          className="h-3.5 w-3.5 fill-[#B6F500] text-[#B6F500]"
+          aria-hidden="true"
+        />
+      ))}
+    </div>
+  );
+}
+
+function TestimonialCard({
+  item,
+  className = "",
+}: {
+  item: TestimonialItem;
+  className?: string;
+}) {
+  const hasRating = typeof item.rating === "number" && item.rating > 0;
+
+  return (
+    <article
+      className={`flex h-full flex-col justify-between rounded-[18px] border border-[#E5E7EB] bg-white p-5 shadow-[0_4px_20px_rgba(8,12,15,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#B6F500]/60 hover:shadow-[0_10px_28px_rgba(8,12,15,0.08)] sm:p-6 ${className}`}
+    >
+      <div>
+        <LimeQuoteIcon />
+        <p className="mt-3.5 text-sm leading-[1.65] text-[#1F2937]">
+          {item.quote}
+        </p>
+      </div>
+
+      <div className="mt-5 flex items-center gap-3 border-t border-[#F1F3F5] pt-4">
+        <CustomerAvatar name={item.name} avatar={item.avatar} />
+        <span aria-hidden="true" className="h-8 w-px shrink-0 bg-[#E5E7EB]" />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-bold text-[#080C0F]">
+            {item.name}
+          </p>
+          <p className="truncate text-xs text-[#71717A]">{item.role}</p>
+        </div>
+        {hasRating && <StarRating rating={item.rating!} />}
+      </div>
+    </article>
+  );
+}
+
+function CarouselArrowButton({
+  direction,
+  onClick,
+  className = "",
+}: {
+  direction: "prev" | "next";
+  onClick: () => void;
+  className?: string;
+}) {
+  const isPrev = direction === "prev";
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={isPrev ? "Previous testimonial" : "Next testimonial"}
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#B6F500]/75 bg-white text-[#080C0F] shadow-[0_2px_8px_rgba(8,12,15,0.05)] transition-all duration-200 hover:scale-105 hover:border-[#B6F500] hover:bg-[#B6F500]/10 active:scale-95 ${className}`}
+    >
+      {isPrev ? (
+        <ChevronLeft className="h-4 w-4" strokeWidth={2.25} />
+      ) : (
+        <ChevronRight className="h-4 w-4" strokeWidth={2.25} />
+      )}
+    </button>
+  );
+}
+
+const slideVariants = {
+  enter: (dir: number) => ({
+    opacity: 0,
+    x: dir * 28,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+  },
+  exit: (dir: number) => ({
+    opacity: 0,
+    x: dir * -28,
+  }),
+};
+
 export function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   if (testimonials.length === 0) {
     return null;
   }
 
   const total = testimonials.length;
-  const handlePrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
-  const handleNext = () => setActiveIndex((prev) => (prev + 1) % total);
+
+  const handlePrev = () => {
+    setDirection(-1);
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  };
+
+  const handleNext = () => {
+    setDirection(1);
+    setActiveIndex((prev) => (prev + 1) % total);
+  };
+
+  const handleSelect = (idx: number) => {
+    if (idx === activeIndex) return;
+    setDirection(idx > activeIndex ? 1 : -1);
+    setActiveIndex(idx);
+  };
 
   const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
     setTouchStartX(e.touches[0].clientX);
@@ -92,152 +246,162 @@ export function Testimonials() {
   const tabletCards = getSlice(2);
   const activeCard = testimonials[activeIndex];
 
+  const transitionProps = shouldReduceMotion
+    ? { duration: 0 }
+    : { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const };
+
   return (
     <section
       id="testimonials"
       aria-label="Customer Testimonials"
-      className="bg-[#F4F5F6] py-12 sm:py-14 lg:py-16"
+      className="relative overflow-hidden bg-white py-10 sm:py-14 lg:py-16"
     >
-      <Container>
+      <CornerAccent position="top-left" />
+      <CornerAccent position="bottom-right" />
+
+      <Container className="relative z-10">
         <Reveal>
-          <div className="text-center">
-            <p className="text-xs font-bold tracking-[0.14em] text-[#B6F500] uppercase">
-              {testimonialsSectionContent.eyebrow}
-            </p>
-            <h2 className="mt-1.5 font-extrabold tracking-[-0.025em] text-[#080C0F] uppercase text-[26px] sm:text-[32px] lg:text-[36px]">
-              {testimonialsSectionContent.heading}
+          <div className="mx-auto max-w-xl text-center">
+            <div className="flex items-center justify-center gap-3 sm:gap-4">
+              <span
+                aria-hidden="true"
+                className="h-px w-8 bg-[#E5E7EB] sm:w-16"
+              />
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.14em] text-[#080C0F] uppercase sm:text-xs">
+                <MotorsportStripes size="sm" />
+                <span>{testimonialsSectionContent.eyebrow}</span>
+              </div>
+              <span
+                aria-hidden="true"
+                className="h-px w-8 bg-[#E5E7EB] sm:w-16"
+              />
+            </div>
+
+            <h2 className="mt-2 font-extrabold italic tracking-[-0.025em] leading-[1.08] text-[28px] sm:text-[34px] lg:text-[40px]">
+              <span className="text-[#080C0F]">Real </span>
+              <span className="text-[#B6F500]">Experiences</span>
             </h2>
           </div>
         </Reveal>
 
-        <div className="relative mt-8 sm:mt-10">
-          {/* Desktop Previous Arrow (outside left card) */}
-          <button
-            type="button"
+        <div className="relative mt-7 sm:mt-9 sm:px-12">
+          {/* Tablet & Desktop Previous Arrow (outside left card) */}
+          <CarouselArrowButton
+            direction="prev"
             onClick={handlePrev}
-            aria-label="Previous testimonial"
-            className="hidden lg:flex absolute -left-8 xl:-left-10 top-1/2 -translate-y-1/2 items-center justify-center p-2 text-[#080C0F]/70 transition-colors duration-200 hover:text-[#080C0F]"
-          >
-            <ChevronLeft className="h-6 w-6" strokeWidth={1.75} />
-          </button>
+            className="hidden sm:flex absolute top-1/2 left-0 z-10 -translate-y-1/2"
+          />
 
           {/* Desktop: 3 cards per view */}
-          <div className="hidden gap-5 lg:grid lg:grid-cols-3 xl:gap-6">
-            {desktopCards.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 0.06} className="h-full">
-                <article className="flex h-full flex-col justify-between rounded-[14px] border border-[#E5E7EB] bg-white p-6 shadow-[0_1px_4px_rgba(8,12,15,0.03)]">
-                  <div>
-                    <LimeQuoteIcon />
-                    <p className="mt-4 text-sm leading-[1.6] text-[#1F2937]">
-                      {item.quote}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 flex items-center gap-3">
-                    <CustomerAvatar name={item.name} avatar={item.avatar} />
-                    <div>
-                      <p className="text-sm font-bold text-[#080C0F]">
-                        {item.name}
-                      </p>
-                      <p className="text-xs text-[#71717A]">{item.role}</p>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+          <div className="hidden overflow-hidden py-1 lg:block">
+            <AnimatePresence mode="wait" custom={direction} initial={false}>
+              <motion.div
+                key={`desktop-${activeIndex}`}
+                custom={direction}
+                variants={shouldReduceMotion ? undefined : slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={transitionProps}
+                className="grid grid-cols-3 gap-5 xl:gap-6"
+              >
+                {desktopCards.map((item) => (
+                  <TestimonialCard key={item.id} item={item} />
+                ))}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Tablet: 2 cards per view */}
-          <div className="hidden gap-5 sm:grid sm:grid-cols-2 lg:hidden">
-            {tabletCards.map((item) => (
-              <article
-                key={item.id}
-                className="flex h-full flex-col justify-between rounded-[14px] border border-[#E5E7EB] bg-white p-6 shadow-[0_1px_4px_rgba(8,12,15,0.03)]"
+          <div className="hidden overflow-hidden py-1 sm:block lg:hidden">
+            <AnimatePresence mode="wait" custom={direction} initial={false}>
+              <motion.div
+                key={`tablet-${activeIndex}`}
+                custom={direction}
+                variants={shouldReduceMotion ? undefined : slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={transitionProps}
+                className="grid grid-cols-2 gap-5"
               >
-                <div>
-                  <LimeQuoteIcon />
-                  <p className="mt-4 text-sm leading-[1.6] text-[#1F2937]">
-                    {item.quote}
-                  </p>
-                </div>
-
-                <div className="mt-6 flex items-center gap-3">
-                  <CustomerAvatar name={item.name} avatar={item.avatar} />
-                  <div>
-                    <p className="text-sm font-bold text-[#080C0F]">
-                      {item.name}
-                    </p>
-                    <p className="text-xs text-[#71717A]">{item.role}</p>
-                  </div>
-                </div>
-              </article>
-            ))}
+                {tabletCards.map((item) => (
+                  <TestimonialCard key={item.id} item={item} />
+                ))}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Mobile: 1 card per view with touch swipe */}
           <div
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
-            className="sm:hidden"
+            className="overflow-hidden py-1 sm:hidden"
           >
-            <article className="flex min-h-[210px] flex-col justify-between rounded-[14px] border border-[#E5E7EB] bg-white p-6 shadow-[0_1px_4px_rgba(8,12,15,0.03)] transition-all duration-300">
-              <div>
-                <LimeQuoteIcon />
-                <p className="mt-4 text-sm leading-[1.6] text-[#1F2937]">
-                  {activeCard.quote}
-                </p>
-              </div>
-
-              <div className="mt-6 flex items-center gap-3">
-                <CustomerAvatar
-                  name={activeCard.name}
-                  avatar={activeCard.avatar}
+            <AnimatePresence mode="wait" custom={direction} initial={false}>
+              <motion.div
+                key={`mobile-${activeCard.id}`}
+                custom={direction}
+                variants={shouldReduceMotion ? undefined : slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={transitionProps}
+              >
+                <TestimonialCard
+                  item={activeCard}
+                  className="min-h-[195px]"
                 />
-                <div>
-                  <p className="text-sm font-bold text-[#080C0F]">
-                    {activeCard.name}
-                  </p>
-                  <p className="text-xs text-[#71717A]">{activeCard.role}</p>
-                </div>
-              </div>
-            </article>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
-          {/* Desktop Next Arrow (outside right card) */}
-          <button
-            type="button"
+          {/* Tablet & Desktop Next Arrow (outside right card) */}
+          <CarouselArrowButton
+            direction="next"
             onClick={handleNext}
-            aria-label="Next testimonial"
-            className="hidden lg:flex absolute -right-8 xl:-right-10 top-1/2 -translate-y-1/2 items-center justify-center p-2 text-[#080C0F]/70 transition-colors duration-200 hover:text-[#080C0F]"
-          >
-            <ChevronRight className="h-6 w-6" strokeWidth={1.75} />
-          </button>
+            className="hidden sm:flex absolute top-1/2 right-0 z-10 -translate-y-1/2"
+          />
         </div>
 
-        {/* Centered Pagination Indicators */}
-        <div
-          role="tablist"
-          aria-label="Testimonial pagination"
-          className="mt-6 flex items-center justify-center gap-2 sm:mt-7"
-        >
-          {testimonials.map((t, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`View testimonial ${idx + 1} of ${total}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  isActive
-                    ? "w-6 bg-[#B6F500]"
-                    : "w-2 bg-[#D1D5DB] hover:bg-[#9CA3AF]"
-                }`}
-              />
-            );
-          })}
+        {/* Pagination Indicators (+ Mobile Prev/Next Arrows without horizontal overflow) */}
+        <div className="mt-6 flex items-center justify-center gap-4 sm:mt-7">
+          <CarouselArrowButton
+            direction="prev"
+            onClick={handlePrev}
+            className="sm:hidden"
+          />
+
+          <div
+            role="tablist"
+            aria-label="Testimonial pagination"
+            className="flex items-center justify-center gap-2"
+          >
+            {testimonials.map((t, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleSelect(idx)}
+                  aria-label={`View testimonial ${idx + 1} of ${total}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    isActive
+                      ? "w-6 bg-[#B6F500]"
+                      : "w-2 bg-[#D1D5DB] hover:bg-[#9CA3AF]"
+                  }`}
+                />
+              );
+            })}
+          </div>
+
+          <CarouselArrowButton
+            direction="next"
+            onClick={handleNext}
+            className="sm:hidden"
+          />
         </div>
       </Container>
     </section>

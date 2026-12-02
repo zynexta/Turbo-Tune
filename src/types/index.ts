@@ -27,6 +27,7 @@ export interface TestimonialItem {
   role: string;
   quote: string;
   avatar?: string;
+  rating?: number;
 }
 
 export interface SocialLink {

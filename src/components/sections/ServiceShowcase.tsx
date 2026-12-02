@@ -230,6 +230,7 @@ export function ServiceShowcase({
                   src={image}
                   alt={imageAlt}
                   fill
+                  quality={100}
                   sizes="(max-width: 1024px) 100vw, 52vw"
                   className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />

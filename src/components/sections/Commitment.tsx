@@ -28,6 +28,7 @@ export function Commitment() {
           src="/images/spare-parts/brake-systems.webp"
           alt=""
           fill
+          quality={100}
           sizes="288px"
           className="object-cover object-left mix-blend-lighten"
         />

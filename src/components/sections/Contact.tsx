@@ -35,6 +35,7 @@ export function Contact() {
           src={contactSectionContent.image}
           alt={contactSectionContent.imageAlt}
           fill
+          quality={100}
           sizes="100vw"
           className="object-cover object-right opacity-85"
         />

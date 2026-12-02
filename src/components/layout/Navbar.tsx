@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
@@ -30,10 +31,14 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const shouldReduceMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState(
+    pathname.startsWith("/services") ? "services" : "home"
+  );
 
   const whatsappHref = getWhatsAppHref(
     companyInfo.contact.whatsapp,
@@ -89,8 +94,8 @@ export function Navbar() {
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
           "fixed inset-x-0 top-0 z-40 w-full transition-all duration-300",
-          scrolled
-            ? "border-b border-white/15 bg-[#080C0F]/55 backdrop-blur-md shadow-[0_4px_24px_rgba(8,11,13,0.18)]"
+          scrolled || !isHome
+            ? "border-b border-white/15 bg-[#080C0F]/90 backdrop-blur-md shadow-[0_4px_24px_rgba(8,11,13,0.22)]"
             : "border-b border-transparent bg-gradient-to-b from-[#080C0F]/60 to-transparent"
         )}
       >
@@ -112,6 +117,7 @@ export function Navbar() {
                 width={172}
                 height={39}
                 priority
+                quality={100}
                 className="h-6 w-auto max-w-[160px] object-contain md:h-7 md:max-w-none"
               />
             </a>

@@ -31,6 +31,7 @@ export function Footer() {
                 alt={companyInfo.brandName}
                 width={172}
                 height={39}
+                quality={100}
                 className="h-6 w-auto object-contain"
               />
             </a>
@@ -218,6 +219,7 @@ export function Footer() {
                 alt={companyInfo.brandName}
                 width={172}
                 height={39}
+                quality={100}
                 className="h-7 w-auto object-contain"
               />
             </a>

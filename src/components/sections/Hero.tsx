@@ -25,6 +25,7 @@ export function Hero() {
             alt={heroContent.images.mobileAlt}
             fill
             priority
+            quality={100}
             sizes="100vw"
             className="object-cover object-center"
           />
@@ -133,6 +134,7 @@ export function Hero() {
             alt={heroContent.images.desktopAlt}
             fill
             priority
+            quality={100}
             sizes="100vw"
             className="object-cover object-right"
           />

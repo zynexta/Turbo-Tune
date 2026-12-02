@@ -29,7 +29,9 @@ export interface ServiceShowcaseData {
   titlePrimary: string;
   titleAccent: string;
   description: string;
+  detailDescription?: string;
   image: string;
+  detailImage?: string;
   imageAlt: string;
   ctaText: string;
   href: string;
@@ -44,7 +46,10 @@ export const mechanicalWorksShowcase: ServiceShowcaseData = {
   titleAccent: "Works",
   description:
     "Comprehensive mechanical services to keep your vehicle performing at its best — safe, reliable and road-ready. Our skilled technicians provide general mechanical repairs, engine inspection, vehicle maintenance and troubleshooting.",
+  detailDescription:
+    "From routine mechanical check-ups to complex engine and drivetrain repairs, our technicians perform thorough inspections and precision troubleshooting to keep your vehicle safe, dependable, and performing smoothly on every drive.",
   image: "/images/services/mechanical-works-v2.webp",
+  detailImage: "/images/services/mechanical-works-banner.webp",
   imageAlt:
     "Technician wearing black gloves performing mechanical repairs inside a vehicle engine bay",
   ctaText: "Explore Mechanical Works",
@@ -85,7 +90,10 @@ export const electricalWorksShowcase: ServiceShowcaseData = {
   titleAccent: "Works",
   description:
     "Professional automotive electrical diagnostics and repairs to keep your vehicle operating reliably. Our skilled technicians identify and resolve electrical issues, including wiring faults, battery problems and electrical system malfunctions.",
+  detailDescription:
+    "Modern vehicles depend on accurate electrical systems. Our team conducts systematic diagnostics to trace wiring faults, test battery health, and resolve electronic or charging issues so your vehicle starts and operates reliably.",
   image: "/images/services/electrical-works-v2.webp",
+  detailImage: "/images/services/electrical-works-banner.webp",
   imageAlt:
     "Automotive technician wearing black gloves using a red digital multimeter and testing probes on engine bay electrical components",
   ctaText: "Explore Electrical Works",
@@ -129,7 +137,10 @@ export const acWorksShowcase: ServiceShowcaseData = {
   titleAccent: "Works",
   description:
     "Keep your vehicle cool and comfortable with professional automotive AC services. Our skilled technicians provide AC inspections, gas refilling, cooling system diagnostics and repairs to maintain reliable air conditioning performance.",
+  detailDescription:
+    "Stay comfortable in every season with dedicated automotive air conditioning care. We inspect compressor and cooling performance, check system pressure, refill refrigerant accurately, and repair AC faults to restore consistent cabin cooling.",
   image: "/images/services/ac-works-v2.webp",
+  detailImage: "/images/services/ac-works-banner.webp",
   imageAlt:
     "Automotive AC technician wearing black gloves inspecting blue and red refrigerant pressure gauges with service hoses in a dark workshop",
   ctaText: "Explore AC Works",
@@ -172,7 +183,10 @@ export const oilChangeShowcase: ServiceShowcaseData = {
   titleAccent: "Change",
   description:
     "Keep your engine running smoothly with professional oil change and routine maintenance services. Our skilled technicians provide engine oil replacement and oil filter replacement to help maintain reliable engine performance.",
+  detailDescription:
+    "Timely oil servicing is essential for long-term engine health. We replace aged engine oil and clogged oil filters with quality components while performing routine under-hood checks to support smooth, efficient engine operation.",
   image: "/images/services/oil-change-v2.webp",
+  detailImage: "/images/services/oil-change-banner.webp",
   imageAlt:
     "Technician wearing black gloves pouring golden engine oil from a dark container into a vehicle engine opening",
   ctaText: "Explore Oil Change",
