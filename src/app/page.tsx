@@ -16,7 +16,7 @@ export default function HomePage() {
         <Hero />
         <About />
         <Services />
-        <SpareParts />
+        {/* <SpareParts /> */}
         <Commitment />
         <Testimonials />
         <Contact />

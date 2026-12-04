@@ -17,7 +17,7 @@ export function SectionHeading({
   title,
   description,
   align = "left",
-  theme = "light",
+  theme = "dark",
   italic = true,
   showStripes = true,
   className,
@@ -36,7 +36,7 @@ export function SectionHeading({
         <div
           className={cn(
             "mb-3 inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] uppercase",
-            isDark ? "text-white/90" : "text-[#080B0D]"
+            isDark ? "text-white/90" : "text-white/90"
           )}
         >
           {showStripes && <MotorsportStripes size="sm" />}
@@ -48,7 +48,7 @@ export function SectionHeading({
           "font-extrabold tracking-[-0.025em] leading-[1.08]",
           italic && "italic",
           "text-[clamp(1.85rem,3.2vw,2.85rem)]",
-          isDark ? "text-white" : "text-[#080B0D]"
+          isDark ? "text-white" : "text-white"
         )}
       >
         {title}
@@ -57,7 +57,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-3.5 text-sm leading-relaxed sm:text-base",
-            isDark ? "text-[#B8B8B8]" : "text-[#555555]"
+            isDark ? "text-[#B0B0B0]" : "text-[#B0B0B0]"
           )}
         >
           {description}

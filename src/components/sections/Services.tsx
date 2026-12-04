@@ -8,7 +8,7 @@ import {
 
 export function Services() {
   return (
-    <div id="services" className="bg-[#F4F5F6]">
+    <div id="services" className="bg-[#080808]">
       <ServiceShowcase
         id="mechanical-works"
         eyebrow={mechanicalWorksShowcase.eyebrow}
@@ -35,8 +35,7 @@ export function Services() {
         ctaText={electricalWorksShowcase.ctaText}
         href={electricalWorksShowcase.href}
         imagePosition={electricalWorksShowcase.imagePosition}
-        background="white"
-        className="border-t border-[#E5E7EB]"
+        background="grey"
       />
 
       <ServiceShowcase
@@ -51,7 +50,6 @@ export function Services() {
         href={acWorksShowcase.href}
         imagePosition={acWorksShowcase.imagePosition}
         background="grey"
-        className="border-t border-[#E5E7EB]"
       />
 
       <ServiceShowcase
@@ -65,8 +63,7 @@ export function Services() {
         ctaText={oilChangeShowcase.ctaText}
         href={oilChangeShowcase.href}
         imagePosition={oilChangeShowcase.imagePosition}
-        background="white"
-        className="border-t border-[#E5E7EB]"
+        background="grey"
       />
     </div>
   );

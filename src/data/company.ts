@@ -11,7 +11,7 @@ export const companyInfo: CompanyInfo = {
   siteUrl: null, // Set to verified production domain e.g. "https://turbotune.com"
   sparePartsDestination: "/#spare-parts",
   logos: {
-    wordmark: "/logos/turbotune-wordmark-clean.webp",
+    wordmark: "/logos/turbotune-logo.webp",
     emblem: "/logos/turbotune-emblem.webp",
   },
   contact: {
@@ -37,7 +37,7 @@ export const heroContent = {
     href: "#services",
   },
   secondaryCta: {
-    label: "Contact Us",
+    label: "Book Appointment",
     href: "#contact",
   },
   images: {
@@ -58,7 +58,7 @@ export const aboutContent = {
     "At TurboTune, we are committed to providing reliable and high-quality automotive services with the support of skilled and experienced technicians. Our goal is to deliver the best service, quality workmanship, and customer satisfaction.",
   ctaLabel: "Learn More",
   ctaHref: "#commitment",
-  image: "/images/about/about-technician-cutout-hd.webp",
+  image: "/images/about/about-technician-transparent.webp",
   imageAlt:
     "TurboTune automotive technician standing with folded arms in a branded black and lime green uniform inside a modern workshop",
 } as const;

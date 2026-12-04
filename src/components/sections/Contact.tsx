@@ -27,7 +27,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#080B0D] py-14 text-white sm:py-20 lg:py-24"
+      className="relative overflow-hidden  bg-[#101010] py-14 text-white sm:py-20 lg:py-24"
     >
       {/* Cinematic Dark Automotive Background */}
       <div className="absolute inset-0">
@@ -41,7 +41,7 @@ export function Contact() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#080B0D] via-[#080B0D]/80 to-[#080B0D]/40"
+          className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/80 to-[#080808]/40"
         />
       </div>
 
@@ -58,12 +58,12 @@ export function Contact() {
               {contactSectionContent.headingLine1}
               <br />
               Back to{" "}
-              <span className="text-[#B6F500]">
+              <span className="text-[#B6FF00]">
                 {contactSectionContent.headingLine2.replace("Back to ", "")}
               </span>
             </h2>
 
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#B8B8B8] sm:text-base">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#B0B0B0] sm:text-base">
               {contactSectionContent.description}
             </p>
 
@@ -84,8 +84,8 @@ export function Contact() {
                 variant="outline-light"
                 size="lg"
               >
-                <MessageCircle className="h-4 w-4 text-[#B6F500]" />
-                <span>WhatsApp Us</span>
+                <MessageCircle className="h-4 w-4 text-[#B6FF00]" />
+                <span>Book Appoinment</span>
               </Button>
             </div>
           </Reveal>
@@ -94,17 +94,17 @@ export function Contact() {
           <Reveal delay={0.1} className="lg:col-span-7">
             <div
               id="contact-details"
-              className="rounded-[22px] border border-white/20 bg-[#080B0D]/25 p-6 backdrop-blur-[2px] sm:p-8"
+              className="rounded-[22px] border border-[#292929] bg-[#161616]/75 p-6 sm:p-8"
             >
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#B6F500] uppercase">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#B6FF00] uppercase">
                 {contactSectionContent.panelHeading}
               </p>
               <p className="mt-2 text-lg font-bold tracking-tight text-white sm:text-xl">
                 {companyInfo.legalName}
               </p>
 
-              <div className="mt-5 border-t border-white/10 pt-6">
-                <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-white/10">
+              <div className="mt-5 border-t border-[#292929] pt-6">
+                <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-0 sm:divide-x sm:divide-[#292929]">
                   {/* Left Info Column: Phone, Email, Address */}
                   <div className="space-y-5 sm:pr-6">
                     <ContactItem
@@ -132,7 +132,7 @@ export function Contact() {
                           href={contact.googleMapsUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="ml-11 inline-flex items-center gap-1.5 text-xs font-medium text-[#B6F500] hover:underline"
+                          className="ml-11 inline-flex items-center gap-1.5 text-xs font-medium text-[#B6FF00] hover:underline"
                         >
                           <span>Open in Google Maps</span>
                           <ExternalLink className="h-3.5 w-3.5" />

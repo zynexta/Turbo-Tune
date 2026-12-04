@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu } from "lucide-react";
-import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
 import { companyInfo } from "@/data/company";
 import { navigationLinks } from "@/data/navigation";
 import { getWhatsAppHref } from "@/lib/contact";
@@ -95,8 +95,8 @@ export function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-40 w-full transition-all duration-300",
           scrolled || !isHome
-            ? "border-b border-white/15 bg-[#080C0F]/90 backdrop-blur-md shadow-[0_4px_24px_rgba(8,11,13,0.22)]"
-            : "border-b border-transparent bg-gradient-to-b from-[#080C0F]/60 to-transparent"
+            ? "border-b border-[#292929] bg-[#080808]/92 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
+            : "border-b border-transparent bg-gradient-to-b from-[#080808]/75 to-transparent"
         )}
       >
         <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
@@ -104,23 +104,22 @@ export function Navbar() {
             aria-label="Primary Navigation"
             className="flex h-16 items-center justify-between lg:h-[72px]"
           >
-            {/* Left: Motorsport Stripes + Original TurboTune Logo */}
-            <a
-              href="#home"
+            {/* Left: Official TurboTune Logo */}
+            <Link
+              href="/"
               aria-label="TurboTune Home"
-              className="group inline-flex shrink-0 items-center gap-2.5 transition-opacity duration-200 hover:opacity-90 sm:gap-3"
+              className="group inline-flex shrink-0 items-center transition-opacity duration-200 hover:opacity-90"
             >
-              {/* <MotorsportStripes size="sm" /> */}
               <Image
                 src={companyInfo.logos.wordmark}
                 alt={companyInfo.brandName}
-                width={172}
-                height={39}
+                width={700}
+                height={300}
                 priority
                 quality={100}
-                className="h-6 w-auto max-w-[160px] object-contain md:h-7 md:max-w-none"
+                className="h-9 w-[86px] object-contain sm:h-10 sm:w-[96px] md:h-11 md:w-[116px] lg:h-12 lg:w-[132px]"
               />
-            </a>
+            </Link>
 
             {/* Center: Desktop Navigation Links */}
             <ul className="hidden items-center gap-5 lg:flex xl:gap-7">
@@ -133,7 +132,7 @@ export function Navbar() {
                       className={cn(
                         "relative inline-flex items-center py-1.5 text-[14px] font-medium tracking-tight transition-colors duration-200",
                         isActive
-                          ? "text-[#B6F500]"
+                          ? "text-[#B6FF00]"
                           : "text-white/90 hover:text-white"
                       )}
                     >
@@ -141,7 +140,7 @@ export function Navbar() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "absolute inset-x-0 bottom-0 h-[1.5px] origin-left rounded-full bg-[#B6F500] transition-transform duration-200",
+                          "absolute inset-x-0 bottom-0 h-[1.5px] origin-left rounded-full bg-[#B6FF00] transition-transform duration-200",
                           isActive ? "scale-x-100" : "scale-x-0"
                         )}
                       />
@@ -152,14 +151,14 @@ export function Navbar() {
 
               {contactLink && (
                 <>
-                  <li aria-hidden="true" className="h-3.5 w-px bg-white/15" />
+                  <li aria-hidden="true" className="h-3.5 w-px bg-[#292929]" />
                   <li>
                     <a
                       href={contactLink.href}
                       className={cn(
                         "relative inline-flex items-center py-1.5 text-[14px] font-medium tracking-tight transition-colors duration-200",
                         activeSection === contactLink.id
-                          ? "text-[#B6F500]"
+                          ? "text-[#B6FF00]"
                           : "text-white/90 hover:text-white"
                       )}
                     >
@@ -167,7 +166,7 @@ export function Navbar() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "absolute inset-x-0 bottom-0 h-[1.5px] origin-left rounded-full bg-[#B6F500] transition-transform duration-200",
+                          "absolute inset-x-0 bottom-0 h-[1.5px] origin-left rounded-full bg-[#B6FF00] transition-transform duration-200",
                           activeSection === contactLink.id
                             ? "scale-x-100"
                             : "scale-x-0"
@@ -185,10 +184,12 @@ export function Navbar() {
                 href={ctaHref}
                 target={hasWhatsApp ? "_blank" : undefined}
                 rel={hasWhatsApp ? "noopener noreferrer" : undefined}
-                className="group hidden h-10 items-center justify-center gap-2 rounded-xl bg-[#B6F500] px-5 text-sm font-semibold text-[#080B0D] transition-all duration-200 hover:bg-[#a6e000] lg:inline-flex"
+                className="group hidden h-10 items-center justify-center gap-2 rounded-xl bg-[#B6FF00] px-5 text-sm font-semibold text-[#080808] transition-all duration-200 hover:bg-[#a3e600] lg:inline-flex"
               >
                 {/* <WhatsAppIcon className="h-4 w-4 shrink-0" /> */}
-                <span>Get in Touch</span>
+                <span>Book Appoinment
+
+                </span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
@@ -198,7 +199,7 @@ export function Navbar() {
                 aria-label="Open navigation menu"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-navigation-drawer"
-                className="flex h-10 w-10 items-center justify-end text-white transition-colors hover:text-[#B6F500] lg:hidden"
+                className="flex h-10 w-10 items-center justify-end text-white transition-colors hover:text-[#B6FF00] lg:hidden"
               >
                 <Menu className="h-6 w-6" />
               </button>

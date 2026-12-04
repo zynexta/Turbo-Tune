@@ -17,7 +17,7 @@ export function Commitment() {
     <section
       id="commitment"
       aria-label="Our Commitment"
-      className="relative overflow-hidden bg-[#080B0D] py-12 text-white sm:py-14 lg:py-16"
+      className="relative overflow-hidden bg-[#101010] py-12 text-white sm:py-14 lg:py-16"
     >
       {/* Subtle automotive wheel accent on far right */}
       <div
@@ -32,7 +32,7 @@ export function Commitment() {
           sizes="288px"
           className="object-cover object-left mix-blend-lighten"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080B0D] via-[#080B0D]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#101010] via-[#101010]/60 to-transparent" />
       </div>
 
       <Container className="relative z-10">
@@ -47,19 +47,19 @@ export function Commitment() {
             <h2 className="font-extrabold italic tracking-[-0.025em] text-white leading-[1.08] text-[clamp(1.75rem,3vw,2.6rem)]">
               {commitmentContent.headingLine1}
               <br />
-              <span className="text-[#B6F500]">
+              <span className="text-[#B6FF00]">
                 {commitmentContent.headingLine2}
               </span>
             </h2>
 
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#B8B8B8] sm:text-base">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#B0B0B0] sm:text-base">
               {commitmentContent.description}
             </p>
           </Reveal>
 
           {/* Right: Three Equally Spaced Icon-Based Feature Highlights */}
           <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/15">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#292929]">
               {commitmentItems.map((item, index) => {
                 const Icon = iconMap[item.iconName];
                 return (
@@ -68,7 +68,7 @@ export function Commitment() {
                     delay={index * 0.06}
                     className="flex flex-col items-start sm:items-center sm:px-6 sm:text-center"
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#101417] text-[#B6F500]">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#292929] bg-[#161616] text-[#B6FF00]">
                       <Icon className="h-6 w-6" strokeWidth={1.6} />
                     </div>
                     <h3 className="mt-3.5 text-sm font-semibold tracking-tight text-white sm:text-base">

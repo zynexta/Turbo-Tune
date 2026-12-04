@@ -38,9 +38,9 @@ export const metadata: Metadata = {
     siteName: companyInfo.legalName,
     images: [
       {
-        url: "/images/hero/enhanced.webp",
-        width: 3548,
-        height: 1774,
+        url: "/logos/turbotune-og.webp",
+        width: 1200,
+        height: 630,
         alt: companyInfo.legalName,
       },
     ],
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/images/hero/enhanced.webp"],
+    images: ["/logos/turbotune-og.webp"],
   },
 };
 
@@ -78,7 +78,7 @@ export default function RootLayout({
       lang="en"
       className={`${barlow.variable} ${plusJakarta.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-white text-[#080B0D]">
+      <body className="flex min-h-full flex-col bg-[#080808] text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

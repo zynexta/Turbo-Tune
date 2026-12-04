@@ -105,9 +105,9 @@ export function MobileMenu({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
           onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#080C0F]/45 backdrop-blur-[5px] lg:hidden"
+          className="fixed inset-0 z-50 bg-[#080808]/70 backdrop-blur-[5px] lg:hidden"
         >
-          {/* Floating White Menu Panel */}
+          {/* Floating Dark Menu Panel */}
           <motion.div
             id="mobile-navigation-drawer"
             initial={
@@ -119,23 +119,23 @@ export function MobileMenu({
             }
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="fixed top-[74px] right-3 z-50 flex max-h-[calc(100dvh-90px)] w-[82vw] max-w-[340px] flex-col overflow-y-auto rounded-[28px] border border-[#E5E7EB] bg-white p-4 text-[#080C0F] shadow-[0_20px_50px_rgba(8,12,15,0.22)] sm:right-4 sm:p-5"
+            className="fixed top-[74px] right-3 z-50 flex max-h-[calc(100dvh-90px)] w-[82vw] max-w-[340px] flex-col overflow-y-auto rounded-[28px] border border-[#292929] bg-[#101010] p-4 text-white shadow-[0_20px_50px_rgba(0,0,0,0.65)] sm:right-4 sm:p-5"
           >
             {/* Menu Header */}
             <div className="flex items-center justify-between pb-3">
               <Link
-                href="/#home"
+                href="/"
                 onClick={onClose}
                 aria-label="TurboTune Home"
                 className="inline-flex items-center"
               >
                 <Image
-                  src="/logos/turbotune-wordmark-dark.webp"
+                  src={companyInfo.logos.wordmark}
                   alt={companyInfo.brandName}
-                  width={152}
-                  height={35}
+                  width={772}
+                  height={433}
                   quality={100}
-                  className="h-6 w-auto object-contain"
+                  className="h-11 w-[110px] object-contain"
                 />
               </Link>
 
@@ -143,7 +143,7 @@ export function MobileMenu({
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation menu"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F6F7] text-[#080C0F] transition-colors hover:bg-[#E5E7EB]"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#292929] bg-[#161616] text-white transition-colors hover:border-[#B6FF00]/60 hover:text-[#B6FF00]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -167,8 +167,8 @@ export function MobileMenu({
                           className={cn(
                             "flex w-full items-center justify-between rounded-2xl px-3.5 py-3 text-left text-[14.5px] transition-colors",
                             isActive || servicesOpen
-                              ? "bg-[#B6F500]/18 font-semibold text-[#080C0F]"
-                              : "font-medium text-[#080C0F] hover:bg-[#F5F6F7]"
+                              ? "bg-[#B6FF00]/14 font-semibold text-[#B6FF00]"
+                              : "font-medium text-white hover:bg-[#161616]"
                           )}
                         >
                           <span className="flex items-center gap-3">
@@ -176,16 +176,16 @@ export function MobileMenu({
                               className={cn(
                                 "h-4 w-4 shrink-0",
                                 isActive || servicesOpen
-                                  ? "text-[#080C0F]"
-                                  : "text-[#555555]"
+                                  ? "text-[#B6FF00]"
+                                  : "text-[#B0B0B0]"
                               )}
                             />
                             <span>{item.label}</span>
                           </span>
                           <ChevronDown
                             className={cn(
-                              "h-4 w-4 text-[#555555] transition-transform duration-200",
-                              servicesOpen && "rotate-180 text-[#080C0F]"
+                              "h-4 w-4 text-[#B0B0B0] transition-transform duration-200",
+                              servicesOpen && "rotate-180 text-[#B6FF00]"
                             )}
                           />
                         </button>
@@ -201,18 +201,18 @@ export function MobileMenu({
                               animate={{ opacity: 1, height: "auto" }}
                               exit={{ opacity: 0, height: 0 }}
                               transition={{ duration: 0.22, ease: "easeOut" }}
-                              className="mt-1 space-y-0.5 overflow-hidden rounded-2xl bg-[#F5F6F7] p-1.5"
+                              className="mt-1 space-y-0.5 overflow-hidden rounded-2xl border border-[#292929] bg-[#161616] p-1.5"
                             >
                               {serviceSubLinks.map((sub) => (
                                 <li key={sub.href}>
                                   <Link
                                     href={sub.href}
                                     onClick={onClose}
-                                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-[#333333] transition-colors hover:bg-white hover:text-[#080C0F]"
+                                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-[#B0B0B0] transition-colors hover:bg-[#101010] hover:text-white"
                                   >
                                     <span
                                       aria-hidden="true"
-                                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B6F500]"
+                                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B6FF00]"
                                     />
                                     <span>{sub.label}</span>
                                   </Link>
@@ -233,20 +233,25 @@ export function MobileMenu({
                         className={cn(
                           "flex items-center justify-between rounded-2xl px-3.5 py-3 text-[14.5px] transition-colors",
                           isActive
-                            ? "bg-[#B6F500]/18 font-semibold text-[#080C0F]"
-                            : "font-medium text-[#080C0F] hover:bg-[#F5F6F7]"
+                            ? "bg-[#B6FF00]/14 font-semibold text-[#B6FF00]"
+                            : "font-medium text-white hover:bg-[#161616]"
                         )}
                       >
                         <span className="flex items-center gap-3">
                           <Icon
                             className={cn(
                               "h-4 w-4 shrink-0",
-                              isActive ? "text-[#080C0F]" : "text-[#555555]"
+                              isActive ? "text-[#B6FF00]" : "text-[#B0B0B0]"
                             )}
                           />
                           <span>{item.label}</span>
                         </span>
-                        <ChevronRight className="h-4 w-4 text-[#555555]" />
+                        <ChevronRight
+                          className={cn(
+                            "h-4 w-4",
+                            isActive ? "text-[#B6FF00]" : "text-[#B0B0B0]"
+                          )}
+                        />
                       </a>
                     </li>
                   );
@@ -261,7 +266,7 @@ export function MobileMenu({
                 target={hasWhatsApp ? "_blank" : undefined}
                 rel={hasWhatsApp ? "noopener noreferrer" : undefined}
                 onClick={onClose}
-                className="flex h-11 w-full items-center justify-between rounded-xl bg-[#B6F500] px-4 text-sm font-semibold text-[#080C0F] transition-colors hover:bg-[#a6e000]"
+                className="flex h-11 w-full items-center justify-between rounded-xl bg-[#B6FF00] px-4 text-sm font-semibold text-[#080808] transition-colors hover:bg-[#a3e600]"
               >
                 <span className="flex items-center gap-2">
                   {/* <WhatsAppIcon className="h-4 w-4 shrink-0" /> */}

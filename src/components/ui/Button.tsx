@@ -5,17 +5,17 @@ type ButtonVariant = "primary" | "dark" | "outline-light" | "outline-dark";
 type ButtonSize = "sm" | "md" | "lg";
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-tight transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B6F500] disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-tight transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B6FF00] disabled:pointer-events-none disabled:opacity-50";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#B6F500] text-[#080B0D] hover:bg-[#a6e000] active:scale-[0.99]",
+    "bg-[#B6FF00] text-[#080808] hover:bg-[#a3e600] active:scale-[0.99]",
   dark:
-    "bg-[#080B0D] text-white hover:bg-[#101417] active:scale-[0.99]",
+    "border border-[#292929] bg-[#161616] text-white hover:border-[#B6FF00]/60 hover:bg-[#1c1c1c] active:scale-[0.99]",
   "outline-light":
-    "border border-white/35 bg-transparent text-white hover:border-white hover:bg-white/10",
+    "border border-[#B6FF00]/60 bg-transparent text-white hover:border-[#B6FF00] hover:bg-[#B6FF00]/10 hover:text-[#B6FF00]",
   "outline-dark":
-    "border border-[#E5E7EB] bg-white text-[#080B0D] hover:border-[#080B0D] hover:bg-[#F5F6F7]",
+    "border border-[#292929] bg-[#161616] text-white hover:border-[#B6FF00] hover:bg-[#101010]",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

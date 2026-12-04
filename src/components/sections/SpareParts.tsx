@@ -16,29 +16,29 @@ export function SpareParts() {
   return (
     <section
       id="spare-parts"
-      className="relative overflow-hidden border-t border-[#E5E7EB] bg-white py-8 sm:py-10 lg:py-10"
+      className="relative overflow-hidden bg-[#080808] py-8 sm:py-10 lg:py-10"
     >
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
         <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[46fr_54fr] lg:gap-10 xl:gap-10">
           {/* Left Column (46%): Compact Content & Enquiry CTA */}
           <Reveal>
-            <div className="mb-2.5 flex items-center gap-3 text-xs font-extrabold italic tracking-[0.12em] text-[#080C0F] uppercase sm:text-sm">
+            <div className="mb-2.5 flex items-center gap-3 text-xs font-extrabold italic tracking-[0.12em] text-white uppercase sm:text-sm">
               <div className="inline-flex shrink-0 items-center gap-2.5">
                 <MotorsportStripes size="sm" />
                 <span>AUTOMOTIVE SPARE PARTS</span>
               </div>
               <span
                 aria-hidden="true"
-                className="hidden h-px max-w-[180px] flex-1 bg-[#E5E7EB] sm:block"
+                className="hidden h-px max-w-[180px] flex-1 bg-[#292929] sm:block"
               />
             </div>
 
             <h2 className="font-extrabold italic tracking-[-0.03em] leading-[1.04] text-[clamp(1.85rem,7.5vw,2.25rem)] lg:text-[clamp(2.2rem,2.8vw,2.75rem)]">
-              <span className="block text-[#080C0F]">Complete Range of</span>
-              <span className="block text-[#B6F500]">Auto Spare Parts</span>
+              <span className="block text-white">Complete Range of</span>
+              <span className="block text-[#B6FF00]">Auto Spare Parts</span>
             </h2>
 
-            <p className="mt-3 max-w-lg text-sm leading-[1.6] text-[#333333] sm:text-[15px]">
+            <p className="mt-3 max-w-lg text-sm leading-[1.6] text-[#B0B0B0] sm:text-[15px]">
               A wide selection of automotive spare parts to support your
               vehicle&rsquo;s maintenance, repair and long-term performance.
             </p>

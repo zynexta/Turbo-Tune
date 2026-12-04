@@ -62,7 +62,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
       <Navbar />
       <main className="flex-1">
         {/* Full-Width Background Image Hero Band */}
-        <section className="relative flex min-h-[460px] items-center overflow-hidden bg-[#080C0F] pt-24 pb-14 text-white sm:min-h-[500px] sm:pt-28 sm:pb-16 lg:min-h-[540px] lg:pt-32 lg:pb-20">
+        <section className="relative flex min-h-[460px] items-center overflow-hidden bg-[#080808] pt-24 pb-14 text-white sm:min-h-[500px] sm:pt-28 sm:pb-16 lg:min-h-[540px] lg:pt-32 lg:pb-20">
           {/* Full-Bleed Background Image */}
           <div className="absolute inset-0">
             <Image
@@ -79,24 +79,29 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
           {/* Left-to-Right Dark Readability Gradient */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[#080C0F]/75 md:bg-transparent"
+            className="pointer-events-none absolute inset-0 bg-[#080808]/75 md:bg-transparent"
           />
           <div
             aria-hidden="true"
             style={{
               background:
-                "linear-gradient(90deg, rgba(8,12,15,0.97) 0%, rgba(8,12,15,0.88) 32%, rgba(8,12,15,0.55) 55%, rgba(8,12,15,0.18) 78%, rgba(8,12,15,0.08) 100%)",
+                "linear-gradient(90deg, rgba(8,8,8,0.97) 0%, rgba(8,8,8,0.88) 32%, rgba(8,8,8,0.55) 55%, rgba(8,8,8,0.18) 78%, rgba(8,8,8,0.08) 100%)",
             }}
             className="pointer-events-none absolute inset-0 hidden md:block"
+          />
+          {/* Bottom Edge Blend */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#080808] to-transparent"
           />
 
           <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
             <div className="max-w-[600px]">
               <Link
                 href="/#services"
-                className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#B8B8B8] transition-colors hover:text-[#B6F500] sm:text-sm"
+                className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#B0B0B0] transition-colors hover:text-[#B6FF00] sm:text-sm"
               >
-                <ArrowLeft className="h-10 w-" />
+                <ArrowLeft className="h-4 w-4" />
                 <span>Back to Our Services</span>
               </Link>
 
@@ -107,10 +112,10 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
 
               <h1 className="font-extrabold italic tracking-[-0.03em] leading-[1.04] text-[clamp(2.125rem,8vw,2.75rem)] lg:text-[clamp(2.85rem,3.6vw,3.5rem)]">
                 <span className="text-white">{service.titlePrimary} </span>
-                <span className="text-[#B6F500]">{service.titleAccent}</span>
+                <span className="text-[#B6FF00]">{service.titleAccent}</span>
               </h1>
 
-              <p className="mt-4 max-w-xl text-sm leading-[1.65] text-[#D1D5DB] sm:text-base lg:text-[17px]">
+              <p className="mt-4 max-w-xl text-sm leading-[1.65] text-[#B0B0B0] sm:text-base lg:text-[17px]">
                 {service.detailDescription ?? service.description}
               </p>
 
@@ -120,7 +125,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#B6F500] px-6 text-sm font-semibold text-[#080C0F] transition-colors hover:bg-[#a6e000]"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#B6FF00] px-6 text-sm font-semibold text-[#080808] transition-colors hover:bg-[#a3e600]"
                   >
                     <span>Enquire on WhatsApp</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -128,7 +133,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                 ) : (
                   <Link
                     href="/#contact"
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#B6F500] px-6 text-sm font-semibold text-[#080C0F] transition-colors hover:bg-[#a6e000]"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#B6FF00] px-6 text-sm font-semibold text-[#080808] transition-colors hover:bg-[#a3e600]"
                   >
                     <span>Contact Us</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -138,7 +143,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                 {phoneHref && (
                   <a
                     href={phoneHref}
-                    className="inline-flex h-11 items-center justify-center rounded-full border border-white/30 bg-transparent px-6 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white/10"
+                    className="inline-flex h-11 items-center justify-center rounded-full border border-[#B6FF00]/60 bg-transparent px-6 text-sm font-medium text-white transition-colors hover:border-[#B6FF00] hover:bg-[#B6FF00]/10 hover:text-[#B6FF00]"
                   >
                     <span>Call Now</span>
                   </a>
@@ -148,12 +153,13 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
           </div>
         </section>
 
-        {/* Light Grey Service Highlights Band */}
-        <section className="bg-[#F4F5F6] py-12 sm:py-16">
+        {/* Dark Service Highlights Band */}
+        {/* Dark Service Highlights Band */}
+        <section className=" py-12 sm:py-16">
           <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
             <div className="mb-8 flex items-center gap-3">
               <MotorsportStripes size="sm" />
-              <h2 className="text-lg font-semibold italic tracking-tight text-[#080C0F] sm:text-xl">
+              <h2 className="text-lg font-semibold italic tracking-tight text-white sm:text-xl">
                 Key Service Highlights
               </h2>
             </div>
@@ -164,15 +170,15 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                 return (
                   <div
                     key={item.id}
-                    className="rounded-[14px] border border-[#E5E7EB] bg-white p-6 shadow-[0_1px_4px_rgba(8,12,15,0.03)]"
+                    className="rounded-[14px] border border-[#292929] bg-[#161616] p-6 transition-colors duration-200 hover:border-[#B6FF00]/50"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#ffff] text-[#B6F500]">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#292929] bg-[#101010] text-[#B6FF00]">
                       <Icon className="h-5 w-5" strokeWidth={2} />
                     </span>
-                    <h3 className="mt-4 text-base font-semibold text-[#080C0F]">
+                    <h3 className="mt-4 text-base font-semibold text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#555555]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#B0B0B0]">
                       {item.description}
                     </p>
                   </div>

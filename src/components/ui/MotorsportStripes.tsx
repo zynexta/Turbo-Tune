@@ -16,9 +16,9 @@ export function MotorsportStripes({
       aria-hidden="true"
       className={cn("inline-flex items-center gap-1", className)}
     >
-      <span className={cn(dimensions, "-skew-x-[24deg] bg-[#B6F500]")} />
-      <span className={cn(dimensions, "-skew-x-[24deg] bg-[#B6F500]")} />
-      <span className={cn(dimensions, "-skew-x-[24deg] bg-[#B6F500]")} />
+      <span className={cn(dimensions, "-skew-x-[24deg] bg-[#B6FF00]")} />
+      <span className={cn(dimensions, "-skew-x-[24deg] bg-[#B6FF00]")} />
+      <span className={cn(dimensions, "-skew-x-[24deg] bg-[#B6FF00]")} />
     </span>
   );
 }

@@ -94,7 +94,7 @@ export function ServiceShowcase({
       id={id}
       className={cn(
         "relative overflow-hidden py-8 sm:py-10 lg:py-11",
-        background === "grey" ? "bg-[#F4F5F6]" : "bg-white",
+        background === "grey" ? "bg-[#080808]" : "bg-[#101010]",
         className
       )}
     >
@@ -106,14 +106,14 @@ export function ServiceShowcase({
         {/* Primary subtle diagonal lime band */}
         <div
           className={cn(
-            "absolute -top-12 h-[140%] w-20 -skew-x-[26deg] bg-gradient-to-b from-[#B6F500]/10 via-[#B6F500]/5 to-transparent sm:w-28",
+            "absolute -top-12 h-[140%] w-20 -skew-x-[26deg] bg-gradient-to-b from-[#B6FF00]/[0.045] via-[#B6FF00]/[0.015] to-transparent sm:w-28",
             isImageLeft ? "left-[36%] lg:left-[40%]" : "right-[36%] lg:right-[40%]"
           )}
         />
         {/* Secondary edge diagonal accent band */}
         <div
           className={cn(
-            "absolute -bottom-10 h-[85%] w-16 -skew-x-[26deg] bg-gradient-to-t from-[#B6F500]/10 via-[#B6F500]/4 to-transparent sm:w-24",
+            "absolute -bottom-10 h-[85%] w-16 -skew-x-[26deg] bg-gradient-to-t from-[#B6FF00]/[0.04] via-[#B6FF00]/[0.012] to-transparent sm:w-24",
             isImageLeft ? "left-[2%]" : "right-[2%]"
           )}
         />
@@ -121,11 +121,20 @@ export function ServiceShowcase({
         <div
           className={cn(
             "absolute top-0 h-full w-32 -skew-x-[26deg]",
-            background === "grey" ? "bg-black/[0.02]" : "bg-[#F4F5F6]/80",
+            background === "grey" ? "bg-white/[0.012]" : "bg-[#161616]/25",
             isImageLeft ? "right-[10%]" : "left-[10%]"
           )}
         />
       </div>
+      {/* Smooth Top & Bottom Edge Blends */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-14 bg-gradient-to-b from-[#080808] to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-14 bg-gradient-to-t from-[#080808] to-transparent"
+      />
 
       <div className="relative z-30 mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
         <div
@@ -144,21 +153,21 @@ export function ServiceShowcase({
             )}
           >
             {eyebrow && (
-              <div className="mb-3.5 flex items-center gap-3.5 text-sm font-extrabold italic tracking-[0.1em] text-[#080C0F] uppercase sm:text-base">
+              <div className="mb-3.5 flex items-center gap-3.5 text-sm font-extrabold italic tracking-[0.1em] text-white uppercase sm:text-base">
                 <div className="inline-flex shrink-0 items-center gap-2.5">
                   <MotorsportStripes size="md" />
                   <span>{eyebrow}</span>
                 </div>
                 <span
                   aria-hidden="true"
-                  className="hidden h-[2px] flex-1 bg-gradient-to-r from-[#B6F500]/80 to-[#E5E7EB] sm:block"
+                  className="hidden h-[2px] flex-1 bg-gradient-to-r from-[#B6FF00]/80 to-[#292929] sm:block"
                 />
               </div>
             )}
 
             <h2 className="font-extrabold italic tracking-[-0.03em] leading-[1.04] text-[clamp(1.85rem,7.5vw,2.25rem)] lg:text-[clamp(2.4rem,3vw,2.9rem)]">
-              <span className="text-[#080C0F]">{titlePrimary} </span>
-              <span className="text-[#B6F500]">{titleAccent}</span>
+              <span className="text-white">{titlePrimary} </span>
+              <span className="text-[#B6FF00]">{titleAccent}</span>
             </h2>
           </Reveal>
 
@@ -203,9 +212,9 @@ export function ServiceShowcase({
                     x2="0%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor="#B6F500" stopOpacity="1" />
-                    <stop offset="60%" stopColor="#B6F500" stopOpacity="0.45" />
-                    <stop offset="100%" stopColor="#B6F500" stopOpacity="0" />
+                    <stop offset="0%" stopColor="#B6FF00" stopOpacity="1" />
+                    <stop offset="60%" stopColor="#B6FF00" stopOpacity="0.45" />
+                    <stop offset="100%" stopColor="#B6FF00" stopOpacity="0" />
                   </linearGradient>
                 </defs>
                 {isImageLeft ? (
@@ -224,7 +233,7 @@ export function ServiceShowcase({
               {/* Layer 4: Clipped Automotive Image */}
               <div
                 style={{ clipPath: `url(#${clipId})` }}
-                className="group relative z-20 aspect-[16/9] w-full overflow-hidden bg-[#080C0F]"
+                className="group relative z-20 aspect-[16/9] w-full overflow-hidden bg-[#161616]"
               >
                 <Image
                   src={image}
@@ -246,7 +255,7 @@ export function ServiceShowcase({
               isImageLeft ? "lg:col-start-2" : "lg:col-start-1"
             )}
           >
-            <p className="max-w-xl text-sm leading-[1.55] text-[#333333] sm:text-[15px]">
+            <p className="max-w-xl text-sm leading-[1.55] text-[#B0B0B0] sm:text-[15px]">
               {description}
             </p>
 
@@ -258,20 +267,15 @@ export function ServiceShowcase({
                   <div key={item.id} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-                        background === "grey"
-                          ? "bg-white text-[#B6F500]"
-                          : "bg-[#F4F5F6] text-[#B6F500]"
-                      )}
+                      className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#292929] bg-[#161616] text-[#B6FF00]"
                     >
                       <Icon className="h-4 w-4" strokeWidth={2} />
                     </span>
                     <div>
-                      <h3 className="text-[13.5px] font-bold tracking-tight text-[#080C0F]">
+                      <h3 className="text-[13.5px] font-bold tracking-tight text-white">
                         {item.title}
                       </h3>
-                      <p className="mt-0.5 text-xs leading-snug text-[#555555]">
+                      <p className="mt-0.5 text-xs leading-snug text-[#B0B0B0]">
                         {item.description}
                       </p>
                     </div>
@@ -284,10 +288,10 @@ export function ServiceShowcase({
             <div className="mt-5 lg:mt-6">
               <Link
                 href={href}
-                className="group inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#D4D4D8] bg-white px-5 text-[13px] font-semibold text-[#080C0F] transition-all duration-300 hover:border-[#080C0F] hover:bg-[#080C0F] hover:text-white sm:text-[13.5px]"
+                className="group inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[#B6FF00]/65 bg-[#161616] px-5 text-[13px] font-semibold text-white transition-all duration-300 hover:border-[#B6FF00] hover:bg-[#B6FF00] hover:text-[#080808] sm:text-[13.5px]"
               >
                 <span>{ctaText}</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#080C0F] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#B6F500]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#B6FF00] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#080808]" />
               </Link>
             </div>
           </Reveal>
