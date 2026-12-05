@@ -104,20 +104,29 @@ export function Navbar() {
             aria-label="Primary Navigation"
             className="flex h-16 items-center justify-between lg:h-[72px]"
           >
-            {/* Left: Official TurboTune Logo */}
+            {/* Left: Official TurboTune Logo + Company Name */}
             <Link
               href="/"
               aria-label="TurboTune Home"
-              className="group inline-flex shrink-0 items-center transition-opacity duration-200 hover:opacity-90"
+              className="group inline-flex shrink-0 items-center gap-3 transition-opacity duration-200 hover:opacity-90 sm:gap-5"
             >
               <Image
                 src={companyInfo.logos.wordmark}
                 alt={companyInfo.brandName}
-                width={700}
-                height={300}
+                width={772}
+                height={433}
                 priority
                 quality={100}
-                className="h-9 w-[86px] object-contain sm:h-10 sm:w-[96px] md:h-11 md:w-[116px] lg:h-12 lg:w-[132px]"
+                className="h-10 w-[84px] object-contain md:h-11 md:w-[80px] lg:h-12 lg:w-[86px]"
+              />
+              <Image
+                src="/logos/turbotune-wordmark-clean.webp"
+                alt={companyInfo.legalName}
+                width={862}
+                height={212}
+                priority
+                quality={100}
+                className="hidden h-[26px] w-auto object-contain md:block lg:h-[34px]"
               />
             </Link>
 
