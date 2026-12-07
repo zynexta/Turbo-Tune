@@ -22,7 +22,7 @@ export function ContactItem({
       </span>
       <div className="min-w-0">
         <dt className="text-xs font-medium text-[#B0B0B0]">{label}</dt>
-        <dd className="mt-0.5 break-words text-sm font-medium text-white">
+        <dd className="mt-0.5 whitespace-pre-line break-words text-sm font-medium text-white">
           {href ? (
             <a
               href={href}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
 import { Reveal } from "@/components/ui/Reveal";
@@ -51,8 +52,8 @@ export function About() {
           </Reveal>
 
           {/* Right Column (55%): Editorial Copy */}
-          <Reveal delay={0.08} className="flex flex-col justify-center pb-10 sm:pb-12 lg:py-14">
-            <div className="mb-2.5 flex items-center gap-3 text-xs font-bold tracking-[0.12em] text-white uppercase">
+          <Reveal delay={0.08} className="flex flex-col justify-center pb-10 sm:pb-12 lg:py-10">
+            <div className="mb-2 flex items-center gap-3 text-xs font-bold tracking-[0.12em] text-white uppercase">
               <div className="inline-flex shrink-0 items-center gap-2.5">
                 <MotorsportStripes size="sm" />
                 <span>{aboutContent.eyebrow}</span>
@@ -63,20 +64,35 @@ export function About() {
               />
             </div>
 
-            <h2 className="font-extrabold italic tracking-[-0.03em] text-white leading-[1.02] text-[clamp(2.25rem,8vw,2.625rem)] lg:text-[clamp(3.25rem,3.8vw,3.75rem)]">
+            <h2 className="font-extrabold italic tracking-[-0.03em] text-white leading-[1.02] text-[clamp(2.25rem,8vw,2.625rem)] lg:text-[clamp(3.15rem,3.6vw,3.65rem)]">
               {aboutContent.heading}
             </h2>
 
-            <p className="mt-1.5 text-base font-bold italic tracking-tight text-[#B6FF00] sm:text-lg">
+            <p className="mt-1 text-base font-bold italic tracking-tight text-[#B6FF00] sm:text-lg">
               {aboutContent.subheading}
             </p>
 
-            <p className="mt-4 max-w-lg text-sm leading-[1.65] text-[#B0B0B0] sm:text-base">
-              {aboutContent.description}
+            <p className="mt-2.5 text-sm font-semibold italic tracking-tight text-white/95 sm:text-[15px]">
+              {aboutContent.tagline}
             </p>
 
-            <div className="mt-6">
-              <a
+            <div className="mt-3 max-w-xl space-y-2.5 text-sm leading-[1.6] text-[#B0B0B0] sm:text-[15px]">
+              {aboutContent.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+
+            <div className="mt-3.5 max-w-xl border-l-2 border-[#B6FF00] pl-3.5">
+              <p className="text-xs font-semibold text-white/90 sm:text-[13.5px]">
+                {aboutContent.commitmentLine}
+              </p>
+              <p className="mt-0.5 text-xs font-semibold italic text-[#B6FF00] sm:text-[13.5px]">
+                {aboutContent.closingLine}
+              </p>
+            </div>
+
+            <div className="mt-5">
+              <Link
                 href={aboutContent.ctaHref}
                 className="group relative inline-flex items-center gap-1.5 pb-1.5 text-sm font-bold text-white transition-colors duration-300 hover:text-[#B6FF00]"
               >
@@ -86,7 +102,7 @@ export function About() {
                   aria-hidden="true"
                   className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-[#B6FF00] transition-transform duration-300 group-hover:scale-x-105"
                 />
-              </a>
+              </Link>
             </div>
           </Reveal>
         </div>

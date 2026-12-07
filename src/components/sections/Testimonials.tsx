@@ -127,11 +127,11 @@ function TestimonialCard({
 
   return (
     <article
-      className={`flex h-full flex-col justify-between rounded-[18px] border border-[#292929] bg-[#161616] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-1 hover:border-[#B6FF00]/60 hover:shadow-[0_10px_28px_rgba(0,0,0,0.5)] sm:p-6 ${className}`}
+      className={`flex h-[245px] w-full flex-col justify-between rounded-[18px] border border-[#292929] bg-[#161616] p-5 shadow-[0_4px_20px_rgba(0,0,0,0.3)] transition-all duration-300 hover:-translate-y-1 hover:border-[#B6FF00]/60 hover:shadow-[0_10px_28px_rgba(0,0,0,0.5)] sm:h-[250px] sm:p-6 ${className}`}
     >
       <div>
         <LimeQuoteIcon />
-        <p className="mt-3.5 text-sm leading-[1.65] text-[#E5E5E5]">
+        <p className="mt-3.5 line-clamp-4 text-sm leading-[1.65] text-[#E5E5E5]">
           {item.quote}
         </p>
       </div>
@@ -348,10 +348,7 @@ export function Testimonials() {
                 exit="exit"
                 transition={transitionProps}
               >
-                <TestimonialCard
-                  item={activeCard}
-                  className="min-h-[195px]"
-                />
+                <TestimonialCard item={activeCard} />
               </motion.div>
             </AnimatePresence>
           </div>

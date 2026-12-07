@@ -8,7 +8,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { companyInfo } from "@/data/company";
 import { navigationLinks } from "@/data/navigation";
-import { getWhatsAppHref } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./MobileMenu";
 
@@ -39,13 +38,6 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState(
     pathname.startsWith("/services") ? "services" : "home"
   );
-
-  const whatsappHref = getWhatsAppHref(
-    companyInfo.contact.whatsapp,
-    "Hello TurboTune, I would like to enquire about your automotive services and spare parts."
-  );
-  const ctaHref = whatsappHref ?? "#contact";
-  const hasWhatsApp = Boolean(whatsappHref);
 
   useEffect(() => {
     const onScroll = () => {
@@ -106,8 +98,14 @@ export function Navbar() {
           >
             {/* Left: Official TurboTune Logo + Company Name */}
             <Link
-              href="/"
+              href="/#home"
               aria-label="TurboTune Home"
+              onClick={(e) => {
+                if (isHome) {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
               className="group inline-flex shrink-0 items-center gap-3 transition-opacity duration-200 hover:opacity-90 sm:gap-5"
             >
               <Image
@@ -117,7 +115,7 @@ export function Navbar() {
                 height={433}
                 priority
                 quality={100}
-                className="h-10 w-[84px] object-contain md:h-11 md:w-[80px] lg:h-12 lg:w-[86px]"
+                className="h-9 w-[64px] object-contain sm:h-10 sm:w-[72px] md:h-11 md:w-[80px] lg:h-12 lg:w-[86px]"
               />
               <Image
                 src="/logos/turbotune-wordmark-clean.webp"
@@ -126,7 +124,7 @@ export function Navbar() {
                 height={212}
                 priority
                 quality={100}
-                className="hidden h-[26px] w-auto object-contain md:block lg:h-[34px]"
+                className="h-[22px] w-auto object-contain sm:h-[26px] lg:h-[34px]"
               />
             </Link>
 
@@ -136,7 +134,7 @@ export function Navbar() {
                 const isActive = activeSection === item.id;
                 return (
                   <li key={item.id}>
-                    <a
+                    <Link
                       href={item.href}
                       className={cn(
                         "relative inline-flex items-center py-1.5 text-[14px] font-medium tracking-tight transition-colors duration-200",
@@ -153,7 +151,7 @@ export function Navbar() {
                           isActive ? "scale-x-100" : "scale-x-0"
                         )}
                       />
-                    </a>
+                    </Link>
                   </li>
                 );
               })}
@@ -187,20 +185,15 @@ export function Navbar() {
               )}
             </ul>
 
-            {/* Right: Lime Green Get in Touch CTA (Desktop) + Hamburger (Mobile) */}
+            {/* Right: Lime Green Book Appointment CTA (Desktop) + Hamburger (Mobile) */}
             <div className="flex items-center gap-2">
-              <a
-                href={ctaHref}
-                target={hasWhatsApp ? "_blank" : undefined}
-                rel={hasWhatsApp ? "noopener noreferrer" : undefined}
+              <Link
+                href="/#contact"
                 className="group hidden h-10 items-center justify-center gap-2 rounded-xl bg-[#B6FF00] px-5 text-sm font-semibold text-[#080808] transition-all duration-200 hover:bg-[#a3e600] lg:inline-flex"
               >
-                {/* <WhatsAppIcon className="h-4 w-4 shrink-0" /> */}
-                <span>Book Appoinment
-
-                </span>
+                <span>Book Appointment</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              </Link>
 
               <button
                 type="button"

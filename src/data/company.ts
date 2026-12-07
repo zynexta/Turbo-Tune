@@ -15,12 +15,14 @@ export const companyInfo: CompanyInfo = {
     emblem: "/logos/turbotune-emblem.webp",
   },
   contact: {
-    phone: null, // e.g. "+971 4 000 0000"
-    whatsapp: null, // e.g. "+971 50 000 0000"
-    email: null, // e.g. "info@turbotune.com"
-    address: null, // e.g. "Al Quoz Industrial Area, Dubai, UAE"
-    workingHours: null, // e.g. "Mon – Sat: 8:30 AM – 7:00 PM"
-    googleMapsUrl: null, // e.g. "https://maps.google.com/?q=..."
+    phone: "+971 58 287 9189",
+    secondaryPhone: "+971 58 849 1070",
+    whatsapp: "+971 58 287 9189",
+    email: null, // Add verified email address when available
+    address: "Musaffah M23, Abu Dhabi, UAE",
+    workingHours: "Sat – Thu: 8 AM – 1 PM · 3 PM – 8 PM\nFriday: Closed",
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Musaffah+M23+Abu+Dhabi",
   },
   socialLinks: [
     // Add verified social media profiles only when provided by the client.
@@ -53,11 +55,18 @@ export const heroContent = {
 export const aboutContent = {
   eyebrow: "ABOUT US",
   heading: "TurboTune",
-  subheading: "Auto Service and Spare Parts LLC",
-  description:
-    "At TurboTune, we are committed to providing reliable and high-quality automotive services with the support of skilled and experienced technicians. Our goal is to deliver the best service, quality workmanship, and customer satisfaction.",
+  subheading: "Auto Service & Spare Parts LLC",
+  tagline: "Precision in Every Repair. Passion in Every Drive.",
+  paragraphs: [
+    "Your vehicle deserves more than a repair — it deserves expert care. We are your one-stop destination for Mechanical, Electrical, AC Repairs & Maintenance, Oil Changes, and quality spare parts.",
+    "Powered by skilled mechanics, we deliver quality workmanship and precision from routine maintenance to complex repairs — keeping your vehicle performing at its best.",
+  ],
+  commitmentLine:
+    "Reliable Service. Quality Solutions. Complete Customer Satisfaction.",
+  closingLine:
+    "At TurboTune, we don’t just service cars — we keep you moving with confidence.",
   ctaLabel: "Learn More",
-  ctaHref: "#commitment",
+  ctaHref: "/about",
   image: "/images/about/about-technician-transparent.webp",
   imageAlt:
     "TurboTune automotive technician standing with folded arms in a branded black and lime green uniform inside a modern workshop",

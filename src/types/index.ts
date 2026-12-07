@@ -39,6 +39,7 @@ export interface SocialLink {
 
 export interface ContactDetails {
   phone: string | null;
+  secondaryPhone?: string | null;
   whatsapp: string | null;
   email: string | null;
   address: string | null;

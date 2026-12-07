@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { companyInfo } from "@/data/company";
 import { navigationLinks } from "@/data/navigation";
@@ -11,6 +11,11 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
   const { contact } = companyInfo;
   const phoneHref = getPhoneHref(contact.phone);
+  const secondaryPhoneHref = getPhoneHref(contact.secondaryPhone ?? null);
+  const whatsappHref = getWhatsAppHref(
+    contact.whatsapp,
+    "Hello TurboTune, I would like to enquire about automotive service or spare parts."
+  );
   const emailHref = getEmailHref(contact.email);
 
   return (
@@ -136,30 +141,59 @@ export function Footer() {
                   ) : (
                     <span className="block break-words">To be provided</span>
                   )}
+                  {secondaryPhoneHref && contact.secondaryPhone && (
+                    <a
+                      href={secondaryPhoneHref}
+                      className="mt-0.5 block break-words transition-colors hover:text-[#B6FF00]"
+                    >
+                      {contact.secondaryPhone}
+                    </a>
+                  )}
                 </div>
               </div>
 
-              {/* Email */}
-              <div className="flex min-w-0 items-start gap-2">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#292929] bg-[#101010] text-[#B6FF00]">
-                  <Mail className="h-3 w-3" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[10.5px] font-semibold text-white">
-                    Email
-                  </p>
-                  {emailHref && contact.email ? (
+              {/* Email or WhatsApp */}
+              {emailHref && contact.email ? (
+                <div className="flex min-w-0 items-start gap-2">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#292929] bg-[#101010] text-[#B6FF00]">
+                    <Mail className="h-3 w-3" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[10.5px] font-semibold text-white">
+                      Email
+                    </p>
                     <a
                       href={emailHref}
                       className="block break-all transition-colors hover:text-[#B6FF00]"
                     >
                       {contact.email}
                     </a>
-                  ) : (
-                    <span className="block break-words">To be provided</span>
-                  )}
+                  </div>
                 </div>
-              </div>
+              ) : (
+                <div className="flex min-w-0 items-start gap-2">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#292929] bg-[#101010] text-[#B6FF00]">
+                    <MessageCircle className="h-3 w-3" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[10.5px] font-semibold text-white">
+                      WhatsApp
+                    </p>
+                    {whatsappHref && contact.whatsapp ? (
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block break-words transition-colors hover:text-[#B6FF00]"
+                      >
+                        {contact.whatsapp}
+                      </a>
+                    ) : (
+                      <span className="block break-words">To be provided</span>
+                    )}
+                  </div>
+                </div>
+              )}
 
               {/* Address */}
               <div className="flex min-w-0 items-start gap-2">
@@ -185,7 +219,7 @@ export function Footer() {
                   <p className="text-[10.5px] font-semibold text-white">
                     Hours
                   </p>
-                  <span className="block break-words">
+                  <span className="block whitespace-pre-line break-words">
                     {contact.workingHours ?? "To be provided"}
                   </span>
                 </div>
@@ -320,8 +354,33 @@ export function Footer() {
                 )}
               </li>
 
-              <li>
-                {emailHref && contact.email ? (
+              {secondaryPhoneHref && contact.secondaryPhone && (
+                <li>
+                  <a
+                    href={secondaryPhoneHref}
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#B6FF00]"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-[#B6FF00]" />
+                    <span>{contact.secondaryPhone}</span>
+                  </a>
+                </li>
+              )}
+
+              {whatsappHref && contact.whatsapp && (
+                <li>
+                  <a
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#B6FF00]"
+                  >
+                    <MessageCircle className="h-4 w-4 shrink-0 text-[#B6FF00]" />
+                    <span>WhatsApp: {contact.whatsapp}</span>
+                  </a>
+                </li>
+              )}
+
+              {emailHref && contact.email && (
+                <li>
                   <a
                     href={emailHref}
                     className="inline-flex items-center gap-2.5 transition-colors hover:text-[#B6FF00]"
@@ -329,22 +388,19 @@ export function Footer() {
                     <Mail className="h-4 w-4 shrink-0 text-[#B6FF00]" />
                     <span>{contact.email}</span>
                   </a>
-                ) : (
-                  <span className="inline-flex items-center gap-2.5">
-                    <Mail className="h-4 w-4 shrink-0 text-[#B6FF00]" />
-                    <span>To be provided</span>
-                  </span>
-                )}
-              </li>
+                </li>
+              )}
 
               <li className="inline-flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B6FF00]" />
                 <span>{contact.address ?? "To be provided"}</span>
               </li>
 
-              <li className="inline-flex items-start gap-2.5">
+              <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#B6FF00]" />
-                <span>{contact.workingHours ?? "To be provided"}</span>
+                <span className="whitespace-pre-line leading-relaxed">
+                  {contact.workingHours ?? "To be provided"}
+                </span>
               </li>
             </ul>
           </div>

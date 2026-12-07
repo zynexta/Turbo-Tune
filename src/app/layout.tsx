@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow, Plus_Jakarta_Sans } from "next/font/google";
+import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import { companyInfo } from "@/data/company";
 import "./globals.css";
 
@@ -84,6 +85,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   );

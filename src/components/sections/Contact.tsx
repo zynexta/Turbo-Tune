@@ -18,6 +18,7 @@ import { getEmailHref, getPhoneHref, getWhatsAppHref } from "@/lib/contact";
 export function Contact() {
   const { contact } = companyInfo;
   const phoneHref = getPhoneHref(contact.phone);
+  const secondaryPhoneHref = getPhoneHref(contact.secondaryPhone ?? null);
   const whatsappHref = getWhatsAppHref(
     contact.whatsapp,
     "Hello TurboTune, I would like to enquire about automotive service or spare parts."
@@ -109,17 +110,28 @@ export function Contact() {
                   <div className="space-y-5 sm:pr-6">
                     <ContactItem
                       icon={<Phone className="h-4 w-4" />}
-                      label="Phone"
+                      label="Phone (Main)"
                       value={contact.phone ?? "To be provided"}
-                      href={phoneHref}
+                      
                     />
 
-                    <ContactItem
-                      icon={<Mail className="h-4 w-4" />}
-                      label="Email"
-                      value={contact.email ?? "To be provided"}
-                      href={emailHref}
-                    />
+                    {contact.secondaryPhone && (
+                      <ContactItem
+                        icon={<Phone className="h-4 w-4" />}
+                        label="Alternative Phone"
+                        value={contact.secondaryPhone}
+                       
+                      />
+                    )}
+
+                    {contact.email && (
+                      <ContactItem
+                        icon={<Mail className="h-4 w-4" />}
+                        label="Email"
+                        value={contact.email}
+                        
+                      />
+                    )}
 
                     <div className="space-y-1.5">
                       <ContactItem
@@ -147,7 +159,6 @@ export function Contact() {
                       icon={<MessageCircle className="h-4 w-4" />}
                       label="WhatsApp"
                       value={contact.whatsapp ?? "To be provided"}
-                      href={whatsappHref}
                       external={Boolean(whatsappHref)}
                     />
 
