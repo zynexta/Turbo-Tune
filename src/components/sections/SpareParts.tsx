@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowLeftCircle, ArrowRight, ArrowRightCircle } from "lucide-react";
+import { Container } from "@/components/ui/Container";
 import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
 import { Reveal } from "@/components/ui/Reveal";
 import { companyInfo } from "@/data/company";
@@ -18,7 +19,7 @@ export function SpareParts() {
       id="spare-parts"
       className="relative overflow-hidden bg-[#080808] py-8 sm:py-10 lg:py-10"
     >
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
+      <Container className="relative z-10">
         <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[46fr_54fr] lg:gap-10 xl:gap-10">
           {/* Left Column (46%): Compact Content & Enquiry CTA */}
           <Reveal>
@@ -71,7 +72,7 @@ export function SpareParts() {
             </div>
           </Reveal>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { Container } from "@/components/ui/Container";
 import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
 import { aboutContent, commitmentItems, companyInfo } from "@/data/company";
 import { getPhoneHref, getWhatsAppHref } from "@/lib/contact";
@@ -56,7 +57,7 @@ export function AboutDetailView() {
             <div className="absolute -bottom-10 right-[16%] h-64 w-12 -skew-x-[28deg] bg-gradient-to-t from-[#B6FF00]/10 via-[#B6FF00]/3 to-transparent sm:w-16" />
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
+          <Container className="relative z-10">
             <Link
               href="/#about"
               className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#B0B0B0] transition-colors hover:text-[#B6FF00] sm:text-sm"
@@ -146,12 +147,12 @@ export function AboutDetailView() {
                 />
               </div>
             </div>
-          </div>
+          </Container>
         </section>
 
         {/* Commitment & Services Overview Band */}
         <section className=" py-12 sm:py-16">
-          <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
+          <Container>
             <div className="mb-8 flex items-center gap-3">
               <MotorsportStripes size="sm" />
               <h2 className="text-lg font-semibold italic tracking-tight text-white sm:text-xl">
@@ -190,7 +191,7 @@ export function AboutDetailView() {
                 </Link>
               ))}
             </div>
-          </div>
+          </Container>
         </section>
       </main>
       <Footer />

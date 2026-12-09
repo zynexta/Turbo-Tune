@@ -20,6 +20,7 @@ import {
   Zap,
 } from "lucide-react";
 import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
+import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import type { ServiceHighlight } from "@/data/services";
 import { cn } from "@/lib/utils";
@@ -136,7 +137,7 @@ export function ServiceShowcase({
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-14 bg-gradient-to-t from-[#080808] to-transparent"
       />
 
-      <div className="relative z-30 mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
+      <Container className="relative z-30">
         <div
           className={cn(
             "grid grid-cols-1 items-center gap-5 lg:gap-x-10 xl:gap-x-12",
@@ -296,7 +297,7 @@ export function ServiceShowcase({
             </div>
           </Reveal>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

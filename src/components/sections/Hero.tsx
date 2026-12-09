@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { Container } from "@/components/ui/Container";
 import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
 import { heroContent } from "@/data/company";
 
@@ -37,7 +38,7 @@ export function Hero() {
         </motion.div>
 
         {/* Mobile Hero Content Below Image */}
-        <div className="px-5 pt-3 pb-9 sm:px-6">
+        <div className="px-4 pt-3 pb-9 sm:px-6">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -121,7 +122,7 @@ export function Hero() {
       </div>
 
       {/* ================= DESKTOP & TABLET HERO (>= 768px) ================= */}
-      <div className="relative hidden min-h-[100vh] w-full flex-col justify-center overflow-hidden bg-[#080808] pt-20 pb-12 md:flex lg:min-h-[100vh]">
+      <div className="relative hidden min-h-[620px] w-full flex-col justify-center overflow-hidden bg-[#080808] pt-20 pb-12 md:flex lg:min-h-[min(100vh,860px)]">
         {/* Full-Width Workshop Service Background */}
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0.85 }}
@@ -151,7 +152,7 @@ export function Hero() {
         />
 
         {/* Hero Content Container */}
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
+        <Container className="relative z-10">
           <div className="max-w-[540px]">
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0 }}
@@ -232,7 +233,7 @@ export function Hero() {
               </a>
             </motion.div>
           </div>
-        </div>
+        </Container>
       </div>
     </section>
   );

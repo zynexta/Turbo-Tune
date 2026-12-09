@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { Container } from "@/components/ui/Container";
 import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
 import { Reveal } from "@/components/ui/Reveal";
 import { aboutContent } from "@/data/company";
@@ -21,7 +22,7 @@ export function About() {
         <div className="absolute -bottom-12 right-[4%] h-64 w-12 -skew-x-[28deg] bg-gradient-to-t from-[#B6FF00]/12 via-[#B6FF00]/4 to-transparent sm:w-16" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
+      <Container className="relative z-10">
         <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[45fr_55fr] lg:gap-10 xl:gap-12">
           {/* Left Column (45%): Transparent Technician + Subtle Diagonal Fluorescent Green Stripe */}
           <Reveal className="flex items-end pt-6 lg:pt-0">
@@ -106,7 +107,7 @@ export function About() {
             </div>
           </Reveal>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

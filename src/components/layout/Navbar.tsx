@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu } from "lucide-react";
+import { Container } from "@/components/ui/Container";
 import { companyInfo } from "@/data/company";
 import { navigationLinks } from "@/data/navigation";
 import { cn } from "@/lib/utils";
@@ -91,7 +92,7 @@ export function Navbar() {
             : "border-b border-transparent bg-gradient-to-b from-[#080808]/75 to-transparent"
         )}
       >
-        <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
+        <Container>
           <nav
             aria-label="Primary Navigation"
             className="flex h-16 items-center justify-between lg:h-[72px]"
@@ -207,7 +208,7 @@ export function Navbar() {
               </button>
             </div>
           </nav>
-        </div>
+        </Container>
       </motion.header>
 
       <MobileMenu

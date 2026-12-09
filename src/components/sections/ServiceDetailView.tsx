@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { Container } from "@/components/ui/Container";
 import { MotorsportStripes } from "@/components/ui/MotorsportStripes";
 import { companyInfo } from "@/data/company";
 import type { ServiceHighlight, ServiceShowcaseData } from "@/data/services";
@@ -95,7 +96,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
             className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#080808] to-transparent"
           />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
+          <Container className="relative z-10">
             <div className="max-w-[600px]">
               <Link
                 href="/#services"
@@ -150,13 +151,12 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                 )}
               </div>
             </div>
-          </div>
+          </Container>
         </section>
 
         {/* Dark Service Highlights Band */}
-        {/* Dark Service Highlights Band */}
         <section className=" py-12 sm:py-16">
-          <div className="mx-auto w-full max-w-[1440px] px-5 lg:px-[6%]">
+          <Container>
             <div className="mb-8 flex items-center gap-3">
               <MotorsportStripes size="sm" />
               <h2 className="text-lg font-semibold italic tracking-tight text-white sm:text-xl">
@@ -185,7 +185,7 @@ export function ServiceDetailView({ service }: ServiceDetailViewProps) {
                 );
               })}
             </div>
-          </div>
+          </Container>
         </section>
       </main>
       <Footer />

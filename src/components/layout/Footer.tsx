@@ -21,7 +21,7 @@ export function Footer() {
   return (
     <footer className="bg-[#080808] text-white">
       {/* ================= MOBILE & TABLET COMPACT CARD FOOTER (< 1024px) ================= */}
-      <div className="px-4 py-6 sm:px-6 sm:py-8 lg:hidden">
+      <Container className="py-6 sm:py-8 lg:hidden">
         <div className="space-y-2.5">
           {/* 1. Brand Card */}
           <div className="rounded-[12px] border border-[#292929] bg-[#161616] p-3.5 sm:p-4">
@@ -234,7 +234,7 @@ export function Footer() {
             &copy; {currentYear} {companyInfo.legalName}. All Rights Reserved.
           </p>
         </div>
-      </div>
+      </Container>
 
       {/* ================= DESKTOP FOOTER (>= 1024px) ================= */}
       <Container className="hidden py-16 lg:block">
