@@ -18,7 +18,7 @@ export const companyInfo: CompanyInfo = {
     phone: "+971 58 287 9189",
     secondaryPhone: "+971 58 849 1070",
     whatsapp: "+971 58 287 9189",
-    email: null, // Add verified email address when available
+    email: "info@turbotuneauto.com",
     address: "Musaffah M23, Abu Dhabi, UAE",
     workingHours: "Sat – Thu: 8 AM – 1 PM · 3 PM – 8 PM\nFriday: Closed",
     googleMapsUrl:

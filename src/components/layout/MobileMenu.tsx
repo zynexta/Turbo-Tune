@@ -17,7 +17,6 @@ import {
 } from "lucide-react";
 import { companyInfo } from "@/data/company";
 import { navigationLinks } from "@/data/navigation";
-import { getWhatsAppHref } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 interface MobileMenuProps {
@@ -66,13 +65,6 @@ export function MobileMenu({
 }: MobileMenuProps) {
   const shouldReduceMotion = useReducedMotion();
   const [servicesOpen, setServicesOpen] = useState(false);
-
-  const whatsappHref = getWhatsAppHref(
-    companyInfo.contact.whatsapp,
-    "Hello TurboTune, I would like to enquire about your automotive services and spare parts."
-  );
-  const ctaHref = whatsappHref ?? "/#contact";
-  const hasWhatsApp = Boolean(whatsappHref);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -227,7 +219,7 @@ export function MobileMenu({
 
                   return (
                     <li key={item.id}>
-                      <a
+                      <Link
                         href={item.href}
                         onClick={onClose}
                         className={cn(
@@ -252,7 +244,7 @@ export function MobileMenu({
                             isActive ? "text-[#B6FF00]" : "text-[#B0B0B0]"
                           )}
                         />
-                      </a>
+                      </Link>
                     </li>
                   );
                 })}
@@ -261,19 +253,14 @@ export function MobileMenu({
 
             {/* Bottom Full-Width Lime Green CTA */}
             <div className="mt-3 pt-2">
-              <a
-                href={ctaHref}
-                target={hasWhatsApp ? "_blank" : undefined}
-                rel={hasWhatsApp ? "noopener noreferrer" : undefined}
+              <Link
+                href="/#contact"
                 onClick={onClose}
                 className="flex h-11 w-full items-center justify-between rounded-xl bg-[#B6FF00] px-4 text-sm font-semibold text-[#080808] transition-colors hover:bg-[#a3e600]"
               >
-                <span className="flex items-center gap-2">
-                  {/* <WhatsAppIcon className="h-4 w-4 shrink-0" /> */}
-                  <span>Get in Touch</span>
-                </span>
+                <span>Book Appointment</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0" />
-              </a>
+              </Link>
             </div>
           </motion.div>
         </motion.div>

@@ -161,7 +161,7 @@ export function Navbar() {
                 <>
                   <li aria-hidden="true" className="h-3.5 w-px bg-[#292929]" />
                   <li>
-                    <a
+                    <Link
                       href={contactLink.href}
                       className={cn(
                         "relative inline-flex items-center py-1.5 text-[14px] font-medium tracking-tight transition-colors duration-200",
@@ -180,7 +180,7 @@ export function Navbar() {
                             : "scale-x-0"
                         )}
                       />
-                    </a>
+                    </Link>
                   </li>
                 </>
               )}

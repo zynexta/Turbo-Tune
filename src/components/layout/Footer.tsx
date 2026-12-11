@@ -90,27 +90,16 @@ export function Footer() {
                 Services
               </h3>
               <ul className="mt-2.5 space-y-1.5">
-                {serviceCategories.map((service) => {
-                  const serviceWhatsappHref = getWhatsAppHref(
-                    contact.whatsapp,
-                    `Hello TurboTune, I would like to enquire about ${service.enquirySubject}.`
-                  );
-                  const href = serviceWhatsappHref ?? "#services";
-                  const isExternal = Boolean(serviceWhatsappHref);
-
-                  return (
-                    <li key={service.id}>
-                      <a
-                        href={href}
-                        target={isExternal ? "_blank" : undefined}
-                        rel={isExternal ? "noopener noreferrer" : undefined}
-                        className="block text-[12.5px] leading-snug text-[#B0B0B0] transition-colors hover:text-[#B6FF00] sm:text-[13px]"
-                      >
-                        {service.title}
-                      </a>
-                    </li>
-                  );
-                })}
+                {serviceCategories.map((service) => (
+                  <li key={service.id}>
+                    <Link
+                      href={`/services/${service.id}`}
+                      className="block text-[12.5px] leading-snug text-[#B0B0B0] transition-colors hover:text-[#B6FF00] sm:text-[13px]"
+                    >
+                      {service.title}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -306,27 +295,16 @@ export function Footer() {
               Services
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {serviceCategories.map((service) => {
-                const serviceWhatsappHref = getWhatsAppHref(
-                  contact.whatsapp,
-                  `Hello TurboTune, I would like to enquire about ${service.enquirySubject}.`
-                );
-                const href = serviceWhatsappHref ?? "#services";
-                const isExternal = Boolean(serviceWhatsappHref);
-
-                return (
-                  <li key={service.id}>
-                    <a
-                      href={href}
-                      target={isExternal ? "_blank" : undefined}
-                      rel={isExternal ? "noopener noreferrer" : undefined}
-                      className="text-sm text-[#B0B0B0] transition-colors hover:text-[#B6FF00]"
-                    >
-                      {service.title}
-                    </a>
-                  </li>
-                );
-              })}
+              {serviceCategories.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    href={`/services/${service.id}`}
+                    className="text-sm text-[#B0B0B0] transition-colors hover:text-[#B6FF00]"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
